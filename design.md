@@ -414,6 +414,22 @@
     gloss 下间距收窄。未引入新令牌，颜色/间距全部沿用 `tokens.css`。
   - 验证：`pnpm build`（含 fonts:check）、`pnpm lint` 通过（lint 仅存量 button.tsx 告警）。
 
+- 2026-12-01 · 科学与工程页版式重做（对齐 /about 的编辑式语言，内容仍走流程轴）：
+  - 背景：/about（PR #9）已确立「mono 序号 + 区块标题 + 细分隔线」的编辑式版式，
+    /science 仍是旧卡片墙；同站两个 PageShell 子页的版式语言不一致。
+  - 新增 `src/data/science.js`：与 `about.js` 同构的数据层——`SCIENCE_STUDIOS`
+    （工作室名/category/desc/tags，文案与首页 `MainCp/Studios.jsx` 保持一致）+
+    `SCIENCE_STAGES`（三段流程；项目含 studio/accent/name/status/desc，成果项可带 `meta` 期次）。
+    组件从此不再内联数据。
+  - `SciencePage.jsx`：页面拆成两个编号区块——`01 两个工作室`（双栏工作室卡，含方向标签）
+    + `02 项目进程`（保留 1.0→2.0→3.0 左轨流程轴，项目改为细线分隔的编辑式条目，
+    每项含工作室 mono 小标、期次（可选）、状态圆点、名称、一句话简介）；空阶段保留虚线空态。
+    区块头抽 `BlockHead`（序号/标题/右侧 meta），标题层级 h2→h3→h4。
+  - `SciencePage.css`：整体重写为编辑式版式；所有间距/颜色沿用 `tokens.css`，
+    未新增令牌；项目条目与工作室卡均 `min-width:0` + `overflow-wrap:anywhere`，
+    `≤640px` 阶段号改横向、竖线收起，保证 375px 无横向滚动。
+  - 验证：`pnpm build`（含 fonts:check）、`pnpm lint` 通过（仅存量 button.tsx 告警）。
+
 ## 13.AGENT>
 Agent:
 默认不调用视觉模型检查:compile是例外，允许对可视

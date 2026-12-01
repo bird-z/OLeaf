@@ -1,82 +1,86 @@
 import PageShell from '../components/MainCp/PageShell.jsx';
+import { SCIENCE_STUDIOS, SCIENCE_STAGES } from '../data/science.js';
 import './SciencePage.css';
 
-/* 数据驱动·可扩展：两个工作室的共同推送流。
- * 项目资料取自协会真实活动与在办事项（黑客松、校园自然观察日、官网标本库栏目），
- * 有更完整的项目信息时直接改数组项即可，结构、样式都不用动。
- * accent 仅两档：生生不息 = eco，DATASEEK = accent（与 /studios 工作室卡一致）。 */
-const STAGES = [
-  {
-    step: '1.0',
-    label: '立项孵化',
-    gloss: '先想清楚要解决什么，再用最小成本跑通一次验证。',
-    projects: [
-      {
-        studio: '生生不息',
-        accent: 'eco',
-        name: '节气视觉模板库',
-        status: '孵化中',
-        desc: '把二十四节气的意象、配色与提示词沉淀成模板，让协会每一张海报、每一条推文都有一致的视觉底子。'
-      },
-      {
-        studio: 'DATASEEK',
-        accent: 'accent',
-        name: '校园物种观察档案',
-        status: '孵化中',
-        desc: '从「校园自然观察日」的记录出发，整理校园常见动植物名录与照片，做成一份可检索的物种档案。'
-      }
-    ]
-  },
-  {
-    step: '2.0',
-    label: '开发进行时',
-    gloss: '素材、脚本、提示词反复打磨，把雏形做到能拿出来看。',
-    projects: [
-      {
-        studio: '生生不息',
-        accent: 'eco',
-        name: '第一届「黑客松」影像回顾',
-        status: '进行中',
-        desc: '整理 2025 年 10 月 TRAE on Campus 创作现场的照片与素材，剪成一支赛事回顾短片。'
-      },
-      {
-        studio: 'DATASEEK',
-        accent: 'accent',
-        name: '协会图文数据整理',
-        status: '进行中',
-        desc: '把公众号与活动档案里的图文整理成结构化数据，支撑官网「标本库」与快讯栏目的持续更新。'
-      }
-    ]
-  },
-  {
-    step: '3.0',
-    label: '成果发布',
-    gloss: '作品上线、归档、对外展映，再回到下一个想法。',
-    projects: [
-      {
-        studio: '生生不息',
-        accent: 'eco',
-        name: '「黑客松」AI 创作作品集',
-        status: '已发布',
-        desc: '入围作品与现场影像已归档成册，用于招新宣讲与校园展映。'
-      }
-    ]
-  }
-];
+/* SciencePage — 科学与工程 · Project Pipeline
+ * 版式语言与 /about（Editorial Dossier）同构：mono 序号 + 区块标题 + 细分隔线，
+ * 内容却保持本页独有的「项目流程轴」——左轨阶段号贯穿 1.0 → 2.0 → 3.0，
+ * 右轨按阶段列出项目条目（细线分隔的编辑式列表，不用卡片，区别于活动页卡片墙）。
+ * 数据源 src/data/science.js；区块小标题走 body 字体，不进行楷子集以免缺字回退。 */
 
-function ProjectCard({ project }) {
+function BlockHead({ index, title, meta, id }) {
   return (
-    <article className="science__card" data-accent={project.accent}>
-      <div className="science__card-head">
-        <span className="science__studio">{project.studio}</span>
+    <header className="science__block-head">
+      <span className="science__block-index" aria-hidden="true">
+        {index}
+      </span>
+      <h2 className="science__block-title" id={id}>
+        {title}
+      </h2>
+      {meta ? <span className="science__block-meta">{meta}</span> : null}
+    </header>
+  );
+}
+
+function StudioCard({ studio }) {
+  return (
+    <li className="science__studio" data-accent={studio.accent}>
+      <span className="science__studio-cat">{studio.category}</span>
+      <h3 className="science__studio-name">{studio.name}</h3>
+      <p className="science__studio-desc">{studio.desc}</p>
+      <ul className="science__studio-tags">
+        {studio.tags.map(tag => (
+          <li key={tag}>{tag}</li>
+        ))}
+      </ul>
+    </li>
+  );
+}
+
+function ProjectItem({ project }) {
+  return (
+    <li className="science__project" data-accent={project.accent}>
+      <div className="science__project-head">
+        <span className="science__project-studio">{project.studio}</span>
+        {project.meta ? <span className="science__project-meta">{project.meta}</span> : null}
         <span className={`science__status science__status--${project.status}`}>
           <span className="science__dot" aria-hidden="true" />
           {project.status}
         </span>
       </div>
-      <h3 className="science__name">{project.name}</h3>
-      <p className="science__desc">{project.desc}</p>
-    </article>
+      <h4 className="science__project-name">{project.name}</h4>
+      <p className="science__project-desc">{project.desc}</p>
+    </li>
+  );
+}
+
+function Stage({ stage, isLast }) {
+  return (
+    <li className={`science__stage${isLast ? ' science__stage--last' : ''}`}>
+      {/* 左轨：mono 阶段号 + 竖线贯穿 */}
+      <div className="science__rail" aria-hidden="true">
+        <span className="science__step">{stage.step}</span>
+        <span className="science__line" />
+      </div>
+      <div className="science__stage-body">
+        <div className="science__stage-head">
+          <h3 className="science__stage-label">{stage.label}</h3>
+          {stage.projects.length > 0 ? (
+            <span className="science__stage-count">{stage.projects.length} 个项目</span>
+          ) : null}
+        </div>
+        {stage.note ? <p className="science__stage-note">{stage.note}</p> : null}
+        {stage.projects.length > 0 ? (
+          <ul className="science__projects">
+            {stage.projects.map(project => (
+              <ProjectItem project={project} key={project.name} />
+            ))}
+          </ul>
+        ) : (
+          <p className="science__empty">本阶段暂无公开项目，欢迎带着想法来发起。</p>
+        )}
+      </div>
+    </li>
   );
 }
 
@@ -91,35 +95,25 @@ function SciencePage() {
       accent="accent"
     >
       <div className="science">
-        {STAGES.map(stage => (
-          <section className="science__stage" key={stage.step} aria-labelledby={`science-stage-${stage.step}`}>
-            {/* 时间线左轨：mono 阶段号 + 竖线 */}
-            <div className="science__rail" aria-hidden="true">
-              <span className="science__step">{stage.step}</span>
-              <span className="science__line" />
-            </div>
-            <div className="science__content">
-              <div className="science__head">
-                <h2 className="science__label" id={`science-stage-${stage.step}`}>
-                  {stage.label}
-                </h2>
-                {stage.projects.length > 0 ? (
-                  <span className="science__count">{stage.projects.length} 个项目</span>
-                ) : null}
-              </div>
-              {stage.gloss ? <p className="science__gloss">{stage.gloss}</p> : null}
-              {stage.projects.length > 0 ? (
-                <div className="science__cards">
-                  {stage.projects.map(project => (
-                    <ProjectCard project={project} key={project.name} />
-                  ))}
-                </div>
-              ) : (
-                <p className="science__empty">本阶段暂无公开项目，欢迎带着想法来发起。</p>
-              )}
-            </div>
-          </section>
-        ))}
+        {/* ── 01 两个工作室 ── */}
+        <section className="science__block" aria-labelledby="science-studios">
+          <BlockHead index="01" title="两个工作室" meta="2 Studios" id="science-studios" />
+          <ul className="science__studios">
+            {SCIENCE_STUDIOS.map(studio => (
+              <StudioCard studio={studio} key={studio.name} />
+            ))}
+          </ul>
+        </section>
+
+        {/* ── 02 项目进程 ── */}
+        <section className="science__block" aria-labelledby="science-flow">
+          <BlockHead index="02" title="项目进程" meta="Idea → Live" id="science-flow" />
+          <ol className="science__stages">
+            {SCIENCE_STAGES.map((stage, i) => (
+              <Stage stage={stage} isLast={i === SCIENCE_STAGES.length - 1} key={stage.step} />
+            ))}
+          </ol>
+        </section>
       </div>
     </PageShell>
   );

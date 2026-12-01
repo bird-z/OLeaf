@@ -1,5 +1,8 @@
-/* SciencePage — 科学与工程 · Narrative Workflow（1.0→2.0→3.0 流程时间线）
- * 品牌紫侧重；与活动页卡片墙、科普页目录索引形成第三种结构
+/* SciencePage — 科学与工程 · Project Pipeline
+ * 版式语言对齐 /about（Editorial Dossier）：mono 序号 + 区块标题 + 细分隔线；
+ * 页面结构保持本页独有的流程轴（阶段号左轨贯穿，项目以细线列表呈现）。
+ * 配色一律取暗底令牌：正文 --color-photo-ink / --color-photo-muted，
+ * 强调色按 accent 两档取 --color-eco-bright / --color-accent-bright。
  */
 
 @import '../../tokens.css';
@@ -7,15 +10,148 @@
 .science {
   display: flex;
   flex-direction: column;
+  gap: var(--space-3xl);
+  max-width: 76rem;
+  min-width: 0;
+}
+
+/* ── 区块头：mono 序号 + 标题 + 右侧 meta + 下划线 ── */
+.science__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.science__block-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-photo-ink) 16%, transparent);
+}
+
+.science__block-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-accent-bright);
+}
+
+.science__block-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  color: var(--color-photo-ink);
+}
+
+.science__block-meta {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-photo-muted);
+  white-space: nowrap;
+}
+
+/* ── 01 工作室：双栏卡，accent 只染 category 小标与标签描边 ── */
+.science__studios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.science__studio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg) var(--space-xl);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+  background: color-mix(in oklch, var(--color-photo-ink) 3%, transparent);
+  min-width: 0;
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+
+.science__studio:hover {
+  border-color: color-mix(in oklch, var(--color-accent-bright) 45%, transparent);
+}
+
+.science__studio-cat {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-photo-muted);
+}
+
+.science__studio[data-accent='eco'] .science__studio-cat,
+.science__studio[data-accent='eco'] .science__studio-tags li {
+  color: var(--color-eco-bright);
+}
+
+.science__studio[data-accent='accent'] .science__studio-cat,
+.science__studio[data-accent='accent'] .science__studio-tags li {
+  color: var(--color-accent-bright);
+}
+
+.science__studio-name {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  color: var(--color-photo-ink);
+}
+
+.science__studio-desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: color-mix(in oklch, var(--color-photo-ink) 76%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.science__studio-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.science__studio-tags li {
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.14em;
+  opacity: 0.82;
+}
+
+/* ── 02 流程轴：左轨阶段号 + 贯穿竖线 ── */
+.science__stages {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .science__stage {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: var(--space-lg);
+  min-width: 0;
 }
 
-/* ── 时间线左轨：mono 阶段号 + 竖线贯穿 ── */
 .science__rail {
   display: flex;
   flex-direction: column;
@@ -40,7 +176,7 @@
   background: color-mix(in oklch, var(--color-accent-bright) 25%, transparent);
 }
 
-.science__stage:last-child .science__line {
+.science__stage--last .science__line {
   background: linear-gradient(
     to bottom,
     color-mix(in oklch, var(--color-accent-bright) 25%, transparent),
@@ -48,14 +184,16 @@
   );
 }
 
-/* ── 阶段内容 ── */
-.science__content {
-  padding-bottom: var(--space-3xl);
+.science__stage-body {
+  padding-bottom: var(--space-2xl);
   min-width: 0;
 }
 
-/* 阶段头：标题 + 项目计数，下一行一句阶段说明 */
-.science__head {
+.science__stage--last .science__stage-body {
+  padding-bottom: 0;
+}
+
+.science__stage-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -63,77 +201,87 @@
   margin-bottom: var(--space-2xs);
 }
 
-.science__label {
+.science__stage-label {
   margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
   color: var(--color-photo-ink);
 }
 
-.science__count {
+.science__stage-count {
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
+  font-size: var(--text-2xs);
+  letter-spacing: 0.12em;
   color: var(--color-photo-muted);
   white-space: nowrap;
 }
 
-.science__gloss {
+.science__stage-note {
   margin: 0 0 var(--space-lg);
   max-width: 46ch;
   font-size: var(--text-sm);
-  line-height: 1.7;
+  line-height: var(--leading-body);
   color: var(--color-photo-muted);
+  overflow-wrap: anywhere;
 }
 
-.science__cards {
+/* ── 项目条目：细线分隔的编辑式列表 ── */
+.science__projects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.science__card {
-  padding: var(--space-lg);
-  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 12%, transparent);
-  border-radius: var(--radius-card);
-  background: color-mix(in oklch, var(--color-paper-dark) 88%, var(--color-photo-ink) 4%);
-  transition: border-color var(--dur-short) var(--ease-out);
+.science__project {
+  padding: var(--space-md) 0;
+  border-top: 1px solid color-mix(in oklch, var(--color-photo-ink) 10%, transparent);
+  min-width: 0;
 }
 
-.science__card:hover {
-  border-color: color-mix(in oklch, var(--color-accent-bright) 45%, transparent);
+.science__project:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
-.science__card-head {
+.science__project-head {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-sm);
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-xs);
 }
 
-/* 工作室标识按 accent 上色，与 /studios 卡片一一对应 */
-.science__studio {
+.science__project-studio {
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.12em;
+  font-size: var(--text-2xs);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-accent-bright);
 }
 
-.science__card[data-accent='eco'] .science__studio {
+.science__project[data-accent='eco'] .science__project-studio {
   color: var(--color-eco-bright);
 }
 
-/* 状态三色：孵化中=muted · 进行中=eco · 已发布=accent，前置圆点点明状态 */
+.science__project-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  color: var(--color-photo-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .science__status {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
+  margin-left: auto;
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
   white-space: nowrap;
 }
 
@@ -144,6 +292,7 @@
   background: currentColor;
 }
 
+/* 状态三色：孵化中 = muted · 进行中 = eco · 已发布 = accent */
 .science__status--孵化中 {
   color: var(--color-photo-muted);
 }
@@ -156,44 +305,72 @@
   color: var(--color-accent-bright);
 }
 
-.science__name {
+.science__project-name {
   margin: 0 0 var(--space-xs);
-  font-size: var(--text-md);
+  font-size: var(--text-base);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: var(--leading-title);
   color: var(--color-photo-ink);
+  overflow-wrap: anywhere;
 }
 
-.science__desc {
+.science__project-desc {
   margin: 0;
   font-size: var(--text-sm);
-  line-height: 1.7;
-  color: var(--color-photo-muted);
+  line-height: var(--leading-body);
+  color: color-mix(in oklch, var(--color-photo-ink) 70%, transparent);
+  overflow-wrap: anywhere;
 }
 
 /* 空阶段：诚实占位，不塞编造项目 */
 .science__empty {
   margin: 0;
-  padding: var(--space-lg);
-  border: 1px dashed color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
-  border-radius: var(--radius-card);
+  padding: var(--space-md) var(--space-lg);
+  border: 1px dashed color-mix(in oklch, var(--color-photo-muted) 40%, transparent);
   font-size: var(--text-sm);
-  line-height: 1.7;
+  line-height: var(--leading-body);
   color: var(--color-photo-muted);
 }
 
-/* ── Mobile：时间线收窄 ── */
-@media (max-width: 40rem) {
-  .science__stage {
-    gap: var(--space-md);
+/* ── 窄屏（≤640px，覆盖 375px 验收宽度）：阶段号改横向，竖线收起 ── */
+@media (max-width: 640px) {
+  .science {
+    gap: var(--space-2xl);
   }
 
-  .science__head {
+  .science__block {
+    gap: var(--space-lg);
+  }
+
+  .science__studio {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .science__stage {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .science__rail {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .science__line {
+    display: none;
+  }
+
+  .science__stage-body {
+    padding-bottom: var(--space-xl);
+  }
+
+  .science__stage-head {
     flex-wrap: wrap;
     gap: var(--space-2xs);
   }
 
-  .science__gloss {
+  .science__stage-note {
+    max-width: none;
     margin-bottom: var(--space-md);
   }
 }
