@@ -1,12 +1,12 @@
 import PageShell from '../components/MainCp/PageShell.jsx';
-import { SCIENCE_STUDIOS, SCIENCE_STAGES } from '../data/science.js';
+import { SCIENCE_LEDE, SCIENCE_EVENTS, SCIENCE_PARTNERS } from '../data/science.js';
 import './SciencePage.css';
 
-/* SciencePage — 科学与工程 · Project Pipeline
- * 版式语言与 /about（Editorial Dossier）同构：mono 序号 + 区块标题 + 细分隔线，
- * 内容却保持本页独有的「项目流程轴」——左轨阶段号贯穿 1.0 → 2.0 → 3.0，
- * 右轨按阶段列出项目条目（细线分隔的编辑式列表，不用卡片，区别于活动页卡片墙）。
- * 数据源 src/data/science.js；区块小标题走 body 字体，不进行楷子集以免缺字回退。 */
+/* SciencePage — 科学与工程 · 活动纪实
+ * 版式语言与 /about（Editorial Dossier）同族：mono 序号 + 区块标题 + 细分隔线；
+ * 内容结构是本页自己的——活动按时间倒序排成细线列表，每条带时间、组织身份、
+ * 名称、一句话说明和落款，不用卡片，区别于活动页的照片墙与科普页的目录索引。
+ * 数据源 src/data/science.js。 */
 
 function BlockHead({ index, title, meta, id }) {
   return (
@@ -22,64 +22,16 @@ function BlockHead({ index, title, meta, id }) {
   );
 }
 
-function StudioCard({ studio }) {
+function EventItem({ event }) {
   return (
-    <li className="science__studio" data-accent={studio.accent}>
-      <span className="science__studio-cat">{studio.category}</span>
-      <h3 className="science__studio-name">{studio.name}</h3>
-      <p className="science__studio-desc">{studio.desc}</p>
-      <ul className="science__studio-tags">
-        {studio.tags.map(tag => (
-          <li key={tag}>{tag}</li>
-        ))}
-      </ul>
-    </li>
-  );
-}
-
-function ProjectItem({ project }) {
-  return (
-    <li className="science__project" data-accent={project.accent}>
-      <div className="science__project-head">
-        <span className="science__project-studio">{project.studio}</span>
-        {project.meta ? <span className="science__project-meta">{project.meta}</span> : null}
-        <span className={`science__status science__status--${project.status}`}>
-          <span className="science__dot" aria-hidden="true" />
-          {project.status}
-        </span>
+    <li className="science__event">
+      <div className="science__event-head">
+        <span className="science__event-when">{event.when}</span>
+        <span className="science__event-role">{event.role}</span>
       </div>
-      <h4 className="science__project-name">{project.name}</h4>
-      <p className="science__project-desc">{project.desc}</p>
-    </li>
-  );
-}
-
-function Stage({ stage, isLast }) {
-  return (
-    <li className={`science__stage${isLast ? ' science__stage--last' : ''}`}>
-      {/* 左轨：mono 阶段号 + 竖线贯穿 */}
-      <div className="science__rail" aria-hidden="true">
-        <span className="science__step">{stage.step}</span>
-        <span className="science__line" />
-      </div>
-      <div className="science__stage-body">
-        <div className="science__stage-head">
-          <h3 className="science__stage-label">{stage.label}</h3>
-          {stage.projects.length > 0 ? (
-            <span className="science__stage-count">{stage.projects.length} 个项目</span>
-          ) : null}
-        </div>
-        {stage.note ? <p className="science__stage-note">{stage.note}</p> : null}
-        {stage.projects.length > 0 ? (
-          <ul className="science__projects">
-            {stage.projects.map(project => (
-              <ProjectItem project={project} key={project.name} />
-            ))}
-          </ul>
-        ) : (
-          <p className="science__empty">本阶段暂无公开项目，欢迎带着想法来发起。</p>
-        )}
-      </div>
+      <h3 className="science__event-name">{event.name}</h3>
+      <p className="science__event-desc">{event.desc}</p>
+      <p className="science__event-org">{event.org}</p>
     </li>
   );
 }
@@ -91,28 +43,40 @@ function SciencePage() {
       id="science"
       title="科学与工程"
       en="Science"
-      lede="生生不息与 DATASEEK 两个工作室的共同推送：从一个点子的立项孵化，到开发进行时，再到成果发布——这里是项目生长的完整轨迹。"
+      lede={SCIENCE_LEDE}
       accent="accent"
     >
       <div className="science">
-        {/* ── 01 两个工作室 ── */}
-        <section className="science__block" aria-labelledby="science-studios">
-          <BlockHead index="01" title="两个工作室" meta="2 Studios" id="science-studios" />
-          <ul className="science__studios">
-            {SCIENCE_STUDIOS.map(studio => (
-              <StudioCard studio={studio} key={studio.name} />
-            ))}
-          </ul>
-        </section>
-
-        {/* ── 02 项目进程 ── */}
-        <section className="science__block" aria-labelledby="science-flow">
-          <BlockHead index="02" title="项目进程" meta="Idea → Live" id="science-flow" />
-          <ol className="science__stages">
-            {SCIENCE_STAGES.map((stage, i) => (
-              <Stage stage={stage} isLast={i === SCIENCE_STAGES.length - 1} key={stage.step} />
+        {/* ── 01 活动纪实 ── */}
+        <section className="science__block" aria-labelledby="science-events">
+          <BlockHead
+            index="01"
+            title="活动纪实"
+            meta={`${SCIENCE_EVENTS.length} Records`}
+            id="science-events"
+          />
+          <ol className="science__events">
+            {SCIENCE_EVENTS.map(event => (
+              <EventItem event={event} key={`${event.when}-${event.name}`} />
             ))}
           </ol>
+        </section>
+
+        {/* ── 02 合作单位 ── */}
+        <section className="science__block" aria-labelledby="science-partners">
+          <BlockHead index="02" title="合作单位" meta="Partners" id="science-partners" />
+          <ul className="science__partners">
+            {SCIENCE_PARTNERS.map(group => (
+              <li className="science__partner" key={group.label}>
+                <h3 className="science__partner-label">{group.label}</h3>
+                <ul className="science__partner-list">
+                  {group.items.map(item => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </PageShell>
