@@ -1,5 +1,7 @@
-/* SciencePage — 科学与工程 · Narrative Workflow（1.0→2.0→3.0 流程时间线）
- * 品牌紫侧重；与活动页卡片墙、科普页目录索引形成第三种结构
+/* SciencePage — 科学与工程 · 活动纪实
+ * 版式语言对齐 /about（Editorial Dossier）：mono 序号 + 区块标题 + 细分隔线。
+ * 配色一律取暗底令牌：正文 --color-photo-ink / --color-photo-muted，
+ * 强调色取 --color-accent-bright（品牌紫）。
  */
 
 @import '../../tokens.css';
@@ -7,133 +9,198 @@
 .science {
   display: flex;
   flex-direction: column;
-}
-
-.science__stage {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--space-lg);
-}
-
-/* ── 时间线左轨：mono 阶段号 + 竖线贯穿 ── */
-.science__rail {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-.science__step {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  letter-spacing: 0.1em;
-  color: var(--color-accent-bright);
-  border: 1px solid color-mix(in oklch, var(--color-accent-bright) 45%, transparent);
-  border-radius: var(--radius-pill);
-  padding: var(--space-2xs) var(--space-sm);
-  white-space: nowrap;
-}
-
-.science__line {
-  flex: 1;
-  width: 1px;
-  background: color-mix(in oklch, var(--color-accent-bright) 25%, transparent);
-}
-
-.science__stage:last-child .science__line {
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklch, var(--color-accent-bright) 25%, transparent),
-    transparent
-  );
-}
-
-/* ── 阶段内容 ── */
-.science__content {
-  padding-bottom: var(--space-3xl);
+  gap: var(--space-3xl);
+  max-width: 76rem;
   min-width: 0;
 }
 
-.science__label {
-  margin: 0 0 var(--space-lg);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--color-photo-ink);
-}
-
-.science__cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: var(--space-lg);
-}
-
-.science__card {
-  padding: var(--space-lg);
-  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 12%, transparent);
-  border-radius: var(--radius-card);
-  background: color-mix(in oklch, var(--color-paper-dark) 88%, var(--color-photo-ink) 4%);
-  transition: border-color var(--dur-short) var(--ease-out);
-}
-
-.science__card:hover {
-  border-color: color-mix(in oklch, var(--color-accent-bright) 45%, transparent);
-}
-
-.science__card-head {
+/* ── 区块头：mono 序号 + 标题 + 右侧 meta + 下划线 ── */
+.science__block {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-sm);
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-width: 0;
 }
 
-.science__studio {
+.science__block-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-photo-ink) 16%, transparent);
+}
+
+.science__block-index {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: var(--tracking-mono);
   color: var(--color-accent-bright);
 }
 
-/* 状态三色：孵化中=muted · 进行中=eco · 已发布=accent */
-.science__status {
+.science__block-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  color: var(--color-photo-ink);
+}
+
+.science__block-meta {
+  margin-left: auto;
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
+  font-size: var(--text-2xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-photo-muted);
   white-space: nowrap;
 }
 
-.science__status--孵化中 {
+/* ── 01 活动纪实：细线分隔的编辑式列表 ── */
+.science__events {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.science__event {
+  padding: var(--space-xl) 0;
+  border-top: 1px solid color-mix(in oklch, var(--color-photo-ink) 10%, transparent);
+  min-width: 0;
+}
+
+.science__event:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.science__event:last-child {
+  padding-bottom: 0;
+}
+
+.science__event-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.science__event-when {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.12em;
   color: var(--color-photo-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.science__status--进行中 {
-  color: var(--color-eco-bright);
+.science__event-role {
+  padding: 0.125rem var(--space-xs);
+  border: 1px solid color-mix(in oklch, var(--color-accent-bright) 40%, transparent);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  color: var(--color-accent-bright);
+  white-space: nowrap;
 }
 
-.science__status--已发布 {
+.science__event-name {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  color: var(--color-photo-ink);
+  overflow-wrap: anywhere;
+}
+
+.science__event-desc {
+  margin: 0;
+  max-width: 62ch;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: color-mix(in oklch, var(--color-photo-ink) 76%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.science__event-org {
+  margin: var(--space-sm) 0 0;
+  max-width: 62ch;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  color: var(--color-photo-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ── 02 合作单位：三栏，窄屏堆叠 ── */
+.science__partners {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.science__partner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid color-mix(in oklch, var(--color-accent-bright) 30%, transparent);
+  min-width: 0;
+}
+
+.science__partner-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 400;
+  letter-spacing: 0.14em;
   color: var(--color-accent-bright);
 }
 
-.science__name {
-  margin: 0 0 var(--space-xs);
-  font-size: var(--text-md);
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--color-photo-ink);
-}
-
-.science__desc {
+.science__partner-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
   margin: 0;
-  font-size: var(--text-sm);
-  line-height: 1.7;
-  color: var(--color-photo-muted);
+  padding: 0;
+  list-style: none;
 }
 
-/* ── Mobile：时间线收窄 ── */
-@media (max-width: 40rem) {
-  .science__stage {
-    gap: var(--space-md);
+.science__partner-list li {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: color-mix(in oklch, var(--color-photo-ink) 76%, transparent);
+  overflow-wrap: anywhere;
+}
+
+/* ── 窄屏（≤640px，覆盖 375px 验收宽度） ── */
+@media (max-width: 640px) {
+  .science {
+    gap: var(--space-2xl);
+  }
+
+  .science__block {
+    gap: var(--space-lg);
+  }
+
+  .science__event {
+    padding: var(--space-lg) 0;
+  }
+
+  .science__event-name {
+    font-size: var(--text-md);
+  }
+
+  .science__partners {
+    gap: var(--space-lg);
   }
 }
