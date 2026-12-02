@@ -24,7 +24,7 @@ export const CARD_GROUPS = [
     label: '主站',
     links: [
       { label: '首页', href: '/', ariaLabel: '返回首页' },
-      { label: 'API', href: 'http://localhost:3000', ariaLabel: 'EcoRem API 中转站控制台' },
+      { label: 'AI', href: 'https://code.bioqif.com/', ariaLabel: 'AI 接口网关（code.bioqif.com）' },
       { label: 'OLD', href: 'https://bioqif.com', ariaLabel: '旧版官网（外部链接）' },
     ],
   },
