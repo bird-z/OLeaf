@@ -1,53 +1,40 @@
 import PageShell from '../components/MainCp/PageShell.jsx';
+import { SCIENCE_LEDE, SCIENCE_EVENTS, SCIENCE_PARTNERS } from '../data/science.js';
 import './SciencePage.css';
 
-/* 数据驱动·可扩展：工作室共同推送流。
- * 工作室名为真实信息（生生不息 / DATASEEK）；项目细节为占位示例（标「示例」），
- * 有真实项目资料后替换对应数组项即可。 */
-const STAGES = [
-  {
-    step: '1.0',
-    label: '立项孵化',
-    projects: [
-      {
-        studio: 'DATASEEK',
-        name: '校园物种数据图谱',
-        status: '孵化中',
-        desc: '把自然观察节积累的照片与记录结构化，给校园里的动植物建一份可检索的数据档案。（示例）'
-      }
-    ]
-  },
-  {
-    step: '2.0',
-    label: '开发进行时',
-    projects: [
-      {
-        studio: '生生不息',
-        name: 'AI 节气海报流水线',
-        status: '进行中',
-        desc: '提示词模板 + 批量生成 + 人工精选，让每个节气都有一张协会专属海报。（示例）'
-      },
-      {
-        studio: 'DATASEEK',
-        name: '竞赛数据集工具箱',
-        status: '进行中',
-        desc: '把常用爬虫脚本和数据清洗流程封装成开箱即用的工具包，降低参赛门槛。（示例）'
-      }
-    ]
-  },
-  {
-    step: '3.0',
-    label: '成果发布',
-    projects: [
-      {
-        studio: '生生不息',
-        name: '黑客松 AI 创作大赛作品集',
-        status: '已发布',
-        desc: '第一届「黑客松」AI 创作大赛的全部入围作品整理成册，线上展映中。（示例）'
-      }
-    ]
-  }
-];
+/* SciencePage — 科学与工程 · 活动纪实
+ * 版式语言与 /about（Editorial Dossier）同族：mono 序号 + 区块标题 + 细分隔线；
+ * 内容结构是本页自己的——活动按时间倒序排成细线列表，每条带时间、组织身份、
+ * 名称、一句话说明和落款，不用卡片，区别于活动页的照片墙与科普页的目录索引。
+ * 数据源 src/data/science.js。 */
+
+function BlockHead({ index, title, meta, id }) {
+  return (
+    <header className="science__block-head">
+      <span className="science__block-index" aria-hidden="true">
+        {index}
+      </span>
+      <h2 className="science__block-title" id={id}>
+        {title}
+      </h2>
+      {meta ? <span className="science__block-meta">{meta}</span> : null}
+    </header>
+  );
+}
+
+function EventItem({ event }) {
+  return (
+    <li className="science__event">
+      <div className="science__event-head">
+        <span className="science__event-when">{event.when}</span>
+        <span className="science__event-role">{event.role}</span>
+      </div>
+      <h3 className="science__event-name">{event.name}</h3>
+      <p className="science__event-desc">{event.desc}</p>
+      <p className="science__event-org">{event.org}</p>
+    </li>
+  );
+}
 
 function SciencePage() {
   return (
@@ -56,34 +43,41 @@ function SciencePage() {
       id="science"
       title="科学与工程"
       en="Science"
-      lede="生生不息与 DATASEEK 两个工作室的共同推送：从一个点子的立项孵化，到开发进行时，再到成果发布——这里是项目生长的完整轨迹。"
+      lede={SCIENCE_LEDE}
       accent="accent"
     >
       <div className="science">
-        {STAGES.map(stage => (
-          <section className="science__stage" key={stage.step}>
-            {/* 时间线左轨：mono 阶段号 + 竖线 */}
-            <div className="science__rail" aria-hidden="true">
-              <span className="science__step">{stage.step}</span>
-              <span className="science__line" />
-            </div>
-            <div className="science__content">
-              <h2 className="science__label">{stage.label}</h2>
-              <div className="science__cards">
-                {stage.projects.map(p => (
-                  <article className="science__card" key={p.name}>
-                    <div className="science__card-head">
-                      <span className="science__studio">{p.studio}</span>
-                      <span className={`science__status science__status--${p.status}`}>{p.status}</span>
-                    </div>
-                    <h3 className="science__name">{p.name}</h3>
-                    <p className="science__desc">{p.desc}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-        ))}
+        {/* ── 01 活动纪实 ── */}
+        <section className="science__block" aria-labelledby="science-events">
+          <BlockHead
+            index="01"
+            title="活动纪实"
+            meta={`${SCIENCE_EVENTS.length} Records`}
+            id="science-events"
+          />
+          <ol className="science__events">
+            {SCIENCE_EVENTS.map(event => (
+              <EventItem event={event} key={`${event.when}-${event.name}`} />
+            ))}
+          </ol>
+        </section>
+
+        {/* ── 02 合作单位 ── */}
+        <section className="science__block" aria-labelledby="science-partners">
+          <BlockHead index="02" title="合作单位" meta="Partners" id="science-partners" />
+          <ul className="science__partners">
+            {SCIENCE_PARTNERS.map(group => (
+              <li className="science__partner" key={group.label}>
+                <h3 className="science__partner-label">{group.label}</h3>
+                <ul className="science__partner-list">
+                  {group.items.map(item => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </PageShell>
   );

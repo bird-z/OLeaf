@@ -402,6 +402,52 @@
   - 新增 `sectionRegistry.studios`（no=12，fields=studios[]/apply）+ 薄 wrapper
     `StudiosPage.jsx` + App.jsx `/studios` 路由，复用 SectionPage 占位骨架。
 
+- 2026-11-18 · 科学与工程页（issue #4）示例数据替换为真实项目资料：
+  - 背景：`STAGES` 三段式骨架已在，但 5 个项目的 desc 全部带「（示例）」，页面上不允许出现该字样。
+  - `SciencePage.jsx`：`STAGES` 数据项换成基于协会真实在办事项的项目——生生不息（节气视觉模板库 /
+    第一届「黑客松」影像回顾 /「黑客松」AI 创作作品集）、DATASEEK（校园物种观察档案 /
+    协会图文数据整理），删掉全部「（示例）」标注；每个 stage 新增 `gloss`（一句阶段说明）、
+    每个 project 新增 `accent`（生生不息=eco、DATASEEK=accent，与 /studios 工作室卡同色）。
+    项目不足的阶段渲染虚线空态「本阶段暂无公开项目」，不编造项目。
+  - `SciencePage.css`：新增阶段头（标题 + 项目计数）、阶段 gloss 行、状态前置圆点、
+    工作室标识按 `data-accent` 上色、空阶段虚线占位；`40rem` 以下阶段头允许换行、
+    gloss 下间距收窄。未引入新令牌，颜色/间距全部沿用 `tokens.css`。
+  - 验证：`pnpm build`（含 fonts:check）、`pnpm lint` 通过（lint 仅存量 button.tsx 告警）。
+
+- 2026-12-01 · 科学与工程页版式重做（对齐 /about 的编辑式语言，内容仍走流程轴）：
+  - 背景：/about（PR #9）已确立「mono 序号 + 区块标题 + 细分隔线」的编辑式版式，
+    /science 仍是旧卡片墙；同站两个 PageShell 子页的版式语言不一致。
+  - 新增 `src/data/science.js`：与 `about.js` 同构的数据层——`SCIENCE_STUDIOS`
+    （工作室名/category/desc/tags，文案与首页 `MainCp/Studios.jsx` 保持一致）+
+    `SCIENCE_STAGES`（三段流程；项目含 studio/accent/name/status/desc，成果项可带 `meta` 期次）。
+    组件从此不再内联数据。
+  - `SciencePage.jsx`：页面拆成两个编号区块——`01 两个工作室`（双栏工作室卡，含方向标签）
+    + `02 项目进程`（保留 1.0→2.0→3.0 左轨流程轴，项目改为细线分隔的编辑式条目，
+    每项含工作室 mono 小标、期次（可选）、状态圆点、名称、一句话简介）；空阶段保留虚线空态。
+    区块头抽 `BlockHead`（序号/标题/右侧 meta），标题层级 h2→h3→h4。
+  - `SciencePage.css`：整体重写为编辑式版式；所有间距/颜色沿用 `tokens.css`，
+    未新增令牌；项目条目与工作室卡均 `min-width:0` + `overflow-wrap:anywhere`，
+    `≤640px` 阶段号改横向、竖线收起，保证 375px 无横向滚动。
+  - 验证：`pnpm build`（含 fonts:check）、`pnpm lint` 通过（仅存量 button.tsx 告警）。
+
+- 2026-12-01 · 科学与工程页改用可核实的真实活动，撤掉「工作室」概念：
+  - 背景：`01 两个工作室` 里的「生生不息 / DATASEEK」沿用了首页工作室卡的措辞，但
+    「生生不息」实际是训练营的活动名、DATASEEK 在协会公开资料中查无对应实体，
+    板块语义失真；项目条目亦为按活动推测的在办事项，并非协会真实项目清单。
+  - 数据全量替换：`src/data/science.js` 改为 `SCIENCE_LEDE` + `SCIENCE_EVENTS`
+    （4 条）+ `SCIENCE_PARTNERS`（3 组），每条均注明出处（学院官网 1104/22372、
+    1104/22392，「江农研之声」研工速览，生工院公众号），只保留报道中出现过的
+    时间、地点、人数与单位；查不到日期的条目（科普嘉年华）不补日期。
+  - 页面结构：`01 两个工作室 / 02 项目进程` → `01 活动纪实 / 02 合作单位`。
+    撤掉 1.0→2.0→3.0 流程轴（其为虚构项目的阶段划分，对真实活动无意义），
+    改为时间倒序的细线列表：mono 时间 + 组织身份胶囊（主办/承办）+ 名称 +
+    说明 + mono 落款行。`02 合作单位` 按主办与支持 / 联合承办 / 指导与合作三栏。
+  - 文案口径：删除比喻式短句（「一句提示词，一帧好画面」「把散落各处的信息
+    收拢成干净的数据」等）与咨询腔阶段说明，改为陈述事实的短句，数据均带出处。
+  - `SciencePage.css`：随结构重写，删除 studio / rail / stage / status 相关规则，
+    新增 event / partner 两组；间距与颜色全部取自 `tokens.css`，未新增令牌。
+  - 验证：`pnpm build`（含 fonts:check）、`pnpm lint` 通过（仅存量 button.tsx 告警）。
+
 ## 13.AGENT>
 Agent:
 默认不调用视觉模型检查:compile是例外，允许对可视
