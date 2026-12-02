@@ -308,7 +308,7 @@ export const VALIDATION_STATUS = {
 /* ── 七、样张文案（真实站内字符串，避免占位「示例文字」） ───────── */
 export const SPECIMEN_COPY = {
   d1Lines: ['启迪生命', '扉向未来'],
-  wordmark: { eco: 'Bio', rest: 'Qif', gloss: 'Bio · 生命 — Qif · 启扉' },
+  wordmark: { eco: 'Eco', rest: 'Rem', gloss: 'Eco · 生态 — Rem · 修护' },
   sectionTitles: ['因热爱而启程', '特色工作室', '繁花', '从好奇出发', '启扉快讯'],
   cardNames: ['生生不息', 'DATASEEK', '秘书部', '宣传部', '学术实践部', '活动服务部'],
   memberQuote: '在显微镜下第一次看清花粉的形态时，我知道自己来对了地方。',
