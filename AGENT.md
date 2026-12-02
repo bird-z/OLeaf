@@ -65,12 +65,12 @@ cat .agent-claims.md          # 看其他 agent 当前认领了哪些文件
 | 分支 | 部署站点 | 服务器 | 说明 |
 |---|---|---|---|
 | `bioqif` | bioqif.com（`/var/www/bioqif`） | birdproxy | 旧版 BioQif 品牌，冻结在 `db35292` |
-| `ecorrem` | ecorrem.cn（`/var/www/OLeaf`） | birdweb | EcoRem 品牌，跟随 `main` |
+| `ecorrem` | ecorem.cn（`/var/www/OLeaf`） | birdweb | EcoRem 品牌，跟随 `main` |
 | `main` | —（GitHub Pages `bird-z.github.io/OLeaf/` 用 `/OLeaf/` base） | — | 开发主线 |
 | `rootweb` | — | — | 历史 dist 发布分支（base `/`） |
 
 - 域名站点构建用根 base：`vite build --base=/`；GitHub Pages 用默认 `vite build`（`/OLeaf/`）。
-- 部署 = 构建产物 rsync 到服务器对应目录；bioqif.com 只从 `bioqif` 分支出包，ecorrem.cn 只从 `ecorrem` 出包，互不混用。
+- 部署 = 构建产物 rsync 到服务器对应目录；bioqif.com 只从 `bioqif` 分支出包，ecorem.cn 只从 `ecorrem` 出包，互不混用。
 - 两个站点共享 `server` 仓库的 news-server（`/news/*` 反代到 `127.0.0.1:3001`），与本仓库无关。
 
 ---
