@@ -1,54 +1,27 @@
-/* PopularPage — 知识普及 · Catalogue（目录索引 + 分类筛选）
- * 编辑感结构：chips + hairline 索引行，与活动页卡片墙刻意拉开
+/* PopularPage — 知识普及 · Catalogue（目录式索引行）
+ * 编辑感结构：hairline 索引行 + 描边标签胶囊，与活动页卡片墙刻意拉开。
+ * 搜索 / 6 分组目录 / 细粒度标签已统一收进左侧一体化侧栏，顶部无工具栏。
+ * 不做过渡动画：hover / 选中均为即时状态切换。
  */
 
 @import '../../tokens.css';
 
-/* ── 分类 chips：mono 小号，active 叶绿描边 ── */
-.popular__filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-sm);
-  margin-bottom: var(--space-xl);
+/* ── 桌面：左一体化导航 / 主内容（两列）──
+ * 栏目简介迁入左栏底部后，原右侧栏已无内容并停止挂载，栅格与
+ * ArticlePage / HotNotesPage / ArchivePage 统一为「左栏 + 主内容」。
+ * 第一列宽度与 PopularDocNav.css 的 .docnav__dock 共用 --docnav-width，
+ * 单一来源；minmax(0, 1fr) 防止长标题撑破栅格，align-items:start 给
+ * 左侧 position:sticky 留出可滚动空间。 */
+.popular__layout {
+  --docnav-width: 18rem;
+  display: grid;
+  grid-template-columns: var(--docnav-width) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
 }
 
-.popular__chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  min-height: 32px;
-  padding: var(--space-2xs) var(--space-sm);
-  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
-  border-radius: var(--radius-pill);
-  background: none;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  color: var(--color-photo-muted);
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    border-color var(--dur-short) var(--ease-out),
-    color var(--dur-short) var(--ease-out);
-}
-
-.popular__chip:hover {
-  border-color: color-mix(in oklch, var(--color-eco-bright) 50%, transparent);
-  color: var(--color-photo-ink);
-}
-
-.popular__chip.is-active {
-  border-color: var(--color-eco-bright);
-  color: var(--color-eco-bright);
-}
-
-.popular__chip:focus-visible {
-  outline: 2px solid var(--color-focus-on-dark);
-  outline-offset: 2px;
-}
-
-.popular__chip-count {
-  opacity: 0.6;
+.popular__main {
+  min-width: 0;
 }
 
 /* ── 索引行：hairline 分隔，hover 标题着叶绿 ── */
@@ -63,9 +36,6 @@
   gap: var(--space-lg);
   padding: var(--space-lg) var(--space-xs);
   border-bottom: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
-  color: inherit;
-  text-decoration: none;
-  transition: background-color var(--dur-short) var(--ease-out);
 }
 
 .popular__row:hover {
@@ -77,17 +47,84 @@
   max-width: 72ch;
 }
 
+/* ── 标题 + 标签同排：描边胶囊，沿用 ProfileCard / Studios 的 tags 语言 ── */
+.popular__row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-sm);
+  margin-bottom: var(--space-2xs);
+}
+
+.popular__row-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 每篇 2–3 个标签 → 叶绿 / 品牌紫 / 黄铜轮换；--tag-tone 由 li 继承给 button */
+.popular__row-tags li:nth-child(4n + 1) { --tag-tone: var(--color-eco-bright); }
+.popular__row-tags li:nth-child(4n + 2) { --tag-tone: var(--color-accent-bright); }
+.popular__row-tags li:nth-child(4n + 3) { --tag-tone: var(--color-brass); }
+.popular__row-tags li:nth-child(4n + 4) { --tag-tone: var(--color-photo-muted); }
+
+.popular__row-tag {
+  --tag-tone: var(--color-photo-muted);
+  display: inline-block;
+  padding: 1px var(--space-sm);
+  border: 1px solid color-mix(in oklch, var(--tag-tone) 55%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--tag-tone) 8%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--color-photo-ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.popular__row-tag:hover {
+  background: color-mix(in oklch, var(--tag-tone) 20%, transparent);
+}
+
+.popular__row-tag.is-selected {
+  border-color: var(--color-eco-bright);
+  background: color-mix(in oklch, var(--color-eco-bright) 20%, transparent);
+  color: var(--color-eco-bright);
+  font-weight: 600;
+}
+
+.popular__row-tag:focus-visible,
+.popular__row-title-link:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
+
 .popular__row-title {
-  margin: 0 0 var(--space-2xs);
+  margin: 0;
   font-size: var(--text-md);
   font-weight: 600;
   line-height: 1.4;
   color: var(--color-photo-ink);
-  transition: color var(--dur-short) var(--ease-out);
 }
 
-.popular__row:hover .popular__row-title {
+.popular__row-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.popular__row:hover .popular__row-title-link {
   color: var(--color-eco-bright);
+}
+
+.popular__row-excerpt-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
 }
 
 .popular__row-excerpt {
@@ -99,6 +136,12 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.popular__empty {
+  padding: var(--space-xl) var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-photo-muted);
 }
 
 .popular__row-meta {
@@ -130,5 +173,13 @@
   .popular__row-meta {
     flex-direction: row;
     gap: var(--space-md);
+  }
+}
+
+/* ── <1280px：左侧目录收起为抽屉（组件 portal 到 body），栅格退回单列。
+ * 断点值与 PopularDocNav.jsx 的 COMPACT_MQ 一致，避免 JS 与 CSS 判断错位。 ── */
+@media (max-width: 1280px) {
+  .popular__layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

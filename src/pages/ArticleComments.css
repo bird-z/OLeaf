@@ -1,0 +1,184 @@
+/* ArticleComments — 文章底部评论区
+ * 沿用正文的 --color-photo-* / --color-eco-bright 令牌，随深浅主题翻转。
+ */
+
+@import '../../tokens.css';
+
+.article-comments {
+  max-width: 65ch;
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+}
+
+.article-comments__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.article-comments__count {
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-eco-bright) 16%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-eco-bright);
+}
+
+.article-comments__hint {
+  margin: 0 0 var(--space-md);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--color-photo-muted);
+}
+
+.article-comments__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-md);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklch, var(--color-photo-ink) 3%, transparent);
+}
+
+.article-comments__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+  color: var(--color-photo-muted);
+}
+
+.article-comments__input,
+.article-comments__textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 20%, transparent);
+  border-radius: 6px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--color-photo-ink);
+  resize: vertical;
+}
+
+.article-comments__input::placeholder,
+.article-comments__textarea::placeholder {
+  color: var(--color-photo-muted);
+  opacity: 0.7;
+}
+
+.article-comments__input:focus-visible,
+.article-comments__textarea:focus-visible,
+.article-comments__submit:focus-visible,
+.article-comments__remove:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
+
+.article-comments__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: var(--space-2xs);
+}
+
+.article-comments__counter {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+}
+
+.article-comments__submit {
+  padding: 4px var(--space-md);
+  border: 1px solid var(--color-eco-bright);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-eco-bright) 12%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--color-eco-bright);
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.article-comments__submit:hover {
+  background: color-mix(in oklch, var(--color-eco-bright) 24%, transparent);
+}
+
+.article-comments__error {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-eco-bright);
+}
+
+.article-comments__list {
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-comments__empty {
+  padding: var(--space-md) 0;
+  font-size: var(--text-sm);
+  color: var(--color-photo-muted);
+}
+
+.article-comments__item {
+  padding: var(--space-sm) var(--space-xs);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+}
+
+.article-comments__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
+  color: var(--color-photo-muted);
+}
+
+.article-comments__author {
+  color: var(--color-eco-bright);
+}
+
+.article-comments__remove {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--color-photo-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.article-comments__remove:hover {
+  color: var(--color-photo-ink);
+}
+
+.article-comments__text {
+  margin: var(--space-2xs) 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: var(--color-photo-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-comments__submit {
+    transition: none;
+  }
+}

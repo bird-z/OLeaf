@@ -4,6 +4,27 @@
 
 @import '../../tokens.css';
 
+/* ── 左侧文档目录 + 正文 ──
+ * 断点与 PopularDocNav.jsx 的 COMPACT_MQ 一致：<1280px 目录收起为抽屉，
+ * 栅格退回单列，正文不被挤压。 */
+.article__layout {
+  --docnav-width: 18rem;
+  display: grid;
+  grid-template-columns: var(--docnav-width) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.article__main {
+  min-width: 0;
+}
+
+@media (max-width: 1280px) {
+  .article__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .article__back {
   display: inline-flex;
   align-items: center;
@@ -19,6 +40,71 @@
 .article__back:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* ── 顶部工具条：返回在左，星形收藏在右上角 ──
+ * 只覆盖工具条内的返回链接间距；「文章未找到」分支直接用的
+ * .article__back 仍保留原 margin-bottom。
+ * 颜色全部走 tokens.css，随 [data-theme] 深浅主题自动翻转。 */
+.article__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.article__toolbar .article__back {
+  margin-bottom: 0;
+}
+
+.article__fav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-left: auto;
+  padding: 4px var(--space-sm);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 20%, transparent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--color-photo-muted);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.article__fav:hover {
+  background: color-mix(in oklch, var(--color-photo-ink) 6%, transparent);
+  color: var(--color-photo-ink);
+}
+
+.article__fav.is-active {
+  border-color: var(--color-eco-bright);
+  background: color-mix(in oklch, var(--color-eco-bright) 12%, transparent);
+  color: var(--color-eco-bright);
+}
+
+.article__fav-star {
+  font-size: var(--text-md);
+  line-height: 1;
+}
+
+.article__fav:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article__fav {
+    transition: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .article__fav-text {
+    display: none;
+  }
 }
 
 /* ── 正文排版 ── */

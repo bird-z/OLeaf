@@ -1,0 +1,198 @@
+/* HotNotesPage — 热门笔记（/hot）
+ * 原右侧栏「热门科普」迁入独立路由页，功能与呈现保持一致：
+ * 序号 + 标题 / 分类 + 右下角点击量（占第三列、跨两行贴底）。
+ * 主内容现拆「笔记」「前沿科普」两栏：两栏复用同一套列表样式与同一份点击量计数，
+ * 只额外增加栏头与两列栅格；点击量的计算规则与上限完全未改。
+ * 只使用 tokens.css 现有令牌，随全站深浅主题自动翻转；无多余动画。
+ */
+
+@import '../../tokens.css';
+
+/* 与 PopularPage.css / ArticlePage.css 共用同一 --docnav-width；
+ * <1280px 左栏由 PopularDocNav 收起为抽屉，栅格退回单列。断点值与
+ * PopularDocNav.jsx 的 COMPACT_MQ 一致，避免 JS 与 CSS 判断错位。 */
+.hot__layout {
+  --docnav-width: 18rem;
+  display: grid;
+  grid-template-columns: var(--docnav-width) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.hot__main {
+  min-width: 0;
+}
+
+@media (max-width: 1280px) {
+  .hot__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.hot__head {
+  margin-bottom: var(--space-lg);
+}
+
+.hot__heading {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.hot__note {
+  margin: 0;
+  max-width: 72ch;
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--color-photo-muted);
+}
+
+/* 主内容两栏：① 笔记 ② 前沿科普。
+ * 这是在 .hot__layout（侧栏 + 主内容）之内的第二层栅格；
+ * <960px 堆叠为单列，避免窄栏里长标题被点击量挤断。 */
+.hot__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.hot__column {
+  min-width: 0;
+}
+
+.hot__column-head {
+  margin-bottom: var(--space-sm);
+  padding-top: var(--space-xs);
+  border-top: 2px solid var(--color-eco-bright);
+}
+
+.hot__column-title {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.hot__column-note {
+  margin: 0;
+  font-size: var(--text-2xs);
+  line-height: 1.6;
+  color: var(--color-photo-muted);
+}
+
+.hot__column-link {
+  display: inline-block;
+  margin-top: var(--space-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+  color: var(--color-eco-bright);
+  text-decoration: none;
+}
+
+.hot__column-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hot__empty {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-photo-muted);
+}
+
+@media (max-width: 960px) {
+  .hot__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.hot__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: hot-rank;
+  border-top: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+}
+
+.hot__item {
+  counter-increment: hot-rank;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--space-sm);
+  padding: var(--space-md) var(--space-xs);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+}
+
+.hot__item::before {
+  content: counter(hot-rank, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-eco-bright);
+}
+
+.hot__link {
+  min-width: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-photo-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.hot__link:hover {
+  color: var(--color-eco-bright);
+}
+
+.hot__link:focus-visible,
+.hot__column-link:focus-visible,
+.hot__back:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
+
+.hot__cat {
+  grid-column: 2;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.08em;
+  color: var(--color-photo-muted);
+}
+
+/* 点击量占第三列、跨两行，贴到每一小栏右下角（沿用原热门科普的位置） */
+.hot__clicks {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: end;
+  justify-self: end;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
+  color: var(--color-photo-muted);
+}
+
+.hot__back {
+  display: inline-flex;
+  margin-top: var(--space-xl);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  color: var(--color-eco-bright);
+  text-decoration: none;
+}
+
+.hot__back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 40rem) {
+  .hot__item {
+    column-gap: var(--space-xs);
+  }
+}

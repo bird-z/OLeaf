@@ -1,0 +1,551 @@
+/* RoadmapPage — 学习路线 / 选题地图（/roadmap）
+ * 与归档 / 收藏页同款左中两列栅格、卡片描边与胶囊标签，
+ * 只使用 tokens.css 现有令牌，随全站深浅主题自动翻转；无额外动画依赖。
+ */
+
+@import '../../tokens.css';
+
+.roadmap__layout {
+  --docnav-width: 18rem;
+  display: grid;
+  grid-template-columns: var(--docnav-width) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.roadmap__content {
+  min-width: 0;
+}
+
+@media (max-width: 1280px) {
+  .roadmap__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── 页头 ─────────────────────────────────────────────────────────── */
+.roadmap__head {
+  margin-bottom: var(--space-lg);
+}
+
+.roadmap__heading {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.roadmap__lede {
+  margin: 0 0 var(--space-xs);
+  max-width: 68ch;
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: var(--color-photo-muted);
+}
+
+.roadmap__disclaimer {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-left: 3px solid var(--color-eco-bright);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  background: color-mix(in oklch, var(--color-photo-ink) 5%, transparent);
+  font-size: var(--text-xs);
+  line-height: 1.75;
+  color: var(--color-photo-muted);
+}
+
+.roadmap__disclaimer strong {
+  color: var(--color-photo-ink);
+}
+
+/* ── 覆盖统计 ─────────────────────────────────────────────────────── */
+.roadmap__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-md);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 16%, transparent);
+  border-radius: var(--radius-card);
+}
+
+.roadmap__stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  font-family: var(--font-mono);
+}
+
+.roadmap__stat b {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-photo-ink);
+}
+
+.roadmap__stat span {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
+  color: var(--color-photo-muted);
+}
+
+.roadmap__stat.is-covered b,
+.roadmap__badge.is-covered { color: var(--color-eco-bright); }
+
+.roadmap__stat.is-partial b,
+.roadmap__badge.is-partial { color: var(--color-brass); }
+
+.roadmap__stat.is-gap b,
+.roadmap__badge.is-gap { color: var(--color-accent-bright); }
+
+.roadmap__bar {
+  display: flex;
+  flex: 1 1 10rem;
+  min-width: 8rem;
+  height: 6px;
+  gap: 2px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: color-mix(in oklch, var(--color-photo-ink) 10%, transparent);
+}
+
+.roadmap__bar-seg.is-covered { background: var(--color-eco-bright); }
+.roadmap__bar-seg.is-partial { background: var(--color-brass); }
+.roadmap__bar-seg.is-gap { background: var(--color-accent-bright); }
+
+/* ── 工具条：状态筛选 + 层级跳转 ───────────────────────────────────── */
+.roadmap__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.roadmap__filters,
+.roadmap__levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.roadmap__filter,
+.roadmap__level-jump {
+  padding: 3px var(--space-sm);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 20%, transparent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.02em;
+  color: var(--color-photo-muted);
+  cursor: pointer;
+}
+
+.roadmap__filter span {
+  opacity: 0.7;
+}
+
+.roadmap__filter:hover,
+.roadmap__level-jump:hover {
+  background: color-mix(in oklch, var(--color-photo-ink) 6%, transparent);
+  color: var(--color-photo-ink);
+}
+
+.roadmap__filter.is-active {
+  border-color: var(--color-eco-bright);
+  background: color-mix(in oklch, var(--color-eco-bright) 14%, transparent);
+  color: var(--color-photo-ink);
+}
+
+/* 计数为 0 的状态筛选（知识点已全部补齐）：置灰，不产生 hover 反馈 */
+.roadmap__filter:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.roadmap__filter:disabled:hover {
+  background: transparent;
+  color: var(--color-photo-muted);
+}
+
+.roadmap__level-jump {
+  border-style: dashed;
+}
+
+/* ── 难度层 ───────────────────────────────────────────────────────── */
+.roadmap__level {
+  margin-bottom: var(--space-xl);
+  scroll-margin-top: var(--space-xl);
+}
+
+.roadmap__level-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-sm);
+  padding-bottom: var(--space-xs);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
+}
+
+.roadmap__level-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.roadmap__level-ordinal {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-eco-bright);
+}
+
+.roadmap__level-tagline {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-photo-muted);
+}
+
+.roadmap__level-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+}
+
+.roadmap__level-empty {
+  margin: 0;
+  padding: var(--space-md);
+  border: 1px dashed color-mix(in oklch, var(--color-photo-ink) 20%, transparent);
+  border-radius: var(--radius-card);
+  font-size: var(--text-xs);
+  color: var(--color-photo-muted);
+}
+
+/* ── 知识点卡片 ───────────────────────────────────────────────────── */
+.roadmap__topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 64rem) {
+  .roadmap__topics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.roadmap__topic {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  padding: var(--space-md);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 16%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklch, var(--color-photo-ink) 3%, transparent);
+  scroll-margin-top: var(--space-xl);
+}
+
+.roadmap__topic.is-gap {
+  border-color: color-mix(in oklch, var(--color-accent-bright) 45%, transparent);
+}
+
+.roadmap__topic-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+
+.roadmap__topic-no {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+}
+
+.roadmap__topic-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-photo-ink);
+}
+
+.roadmap__badge {
+  flex: 0 0 auto;
+  padding: 1px var(--space-xs);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.roadmap__cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.roadmap__cat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3xs);
+  padding: 1px var(--space-xs);
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+}
+
+.roadmap__cat small {
+  font-size: inherit;
+  opacity: 0.75;
+}
+
+.roadmap__detail {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.85;
+  color: var(--color-photo-muted);
+}
+
+.roadmap__detail strong {
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.roadmap__code {
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: color-mix(in oklch, var(--color-photo-ink) 8%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  color: var(--color-photo-ink);
+}
+
+.roadmap__keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs);
+}
+
+.roadmap__key {
+  padding: 1px var(--space-xs);
+  border: 1px dashed color-mix(in oklch, var(--color-photo-ink) 22%, transparent);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+}
+
+.roadmap__notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-xs);
+  padding-top: var(--space-2xs);
+  border-top: 1px dashed color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
+}
+
+.roadmap__notes-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+}
+
+.roadmap__note {
+  font-size: var(--text-2xs);
+  color: var(--color-eco-bright);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.roadmap__note:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.roadmap__gap {
+  margin-top: auto;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklch, var(--color-accent-bright) 8%, transparent);
+}
+
+.roadmap__gap-text {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--text-2xs);
+  line-height: 1.7;
+  color: var(--color-photo-muted);
+}
+
+.roadmap__contribute {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-accent-bright);
+  text-decoration: none;
+}
+
+.roadmap__contribute:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── 学习路线建议与方向卡 ─────────────────────────────────────────── */
+.roadmap__advice {
+  padding-top: var(--space-md);
+  border-top: 1px solid color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
+}
+
+.roadmap__advice-title,
+.roadmap__dirs-title {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.roadmap__dirs-title {
+  margin-top: var(--space-lg);
+  font-size: var(--text-sm);
+}
+
+.roadmap__advice-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding-left: var(--space-lg);
+}
+
+.roadmap__advice-list li {
+  font-size: var(--text-xs);
+  line-height: 1.85;
+  color: var(--color-photo-muted);
+}
+
+.roadmap__advice-list p {
+  margin: var(--space-2xs) 0 0;
+}
+
+.roadmap__advice-list strong {
+  color: var(--color-photo-ink);
+}
+
+.roadmap__advice-level {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-eco-bright);
+  cursor: pointer;
+}
+
+.roadmap__advice-level:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.roadmap__dir-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+@media (max-width: 64rem) {
+  .roadmap__dir-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.roadmap__dir {
+  padding: var(--space-md);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 16%, transparent);
+  border-radius: var(--radius-card);
+}
+
+.roadmap__dir-name {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.roadmap__dir-intro {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-2xs);
+  line-height: 1.7;
+  color: var(--color-photo-muted);
+}
+
+.roadmap__dir-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.roadmap__dir-topic {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-2xs);
+  line-height: 1.7;
+  text-align: left;
+  color: var(--color-eco-bright);
+  cursor: pointer;
+}
+
+.roadmap__dir-topic:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.roadmap__back {
+  display: inline-flex;
+  margin-top: var(--space-lg);
+  font-size: var(--text-xs);
+  color: var(--color-photo-muted);
+  text-decoration: none;
+}
+
+.roadmap__back:hover {
+  color: var(--color-photo-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── 焦点可见性 / 降级 ────────────────────────────────────────────── */
+.roadmap__filter:focus-visible,
+.roadmap__level-jump:focus-visible,
+.roadmap__advice-level:focus-visible,
+.roadmap__dir-topic:focus-visible,
+.roadmap__note:focus-visible,
+.roadmap__contribute:focus-visible,
+.roadmap__back:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roadmap__topic,
+  .roadmap__level {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,523 @@
+/* Feedback.css — /comments 评论汇总 与 /contribute 投稿 共用样式
+ * 沿用归档 / 收藏页的左中两列栅格、描边卡片与 mono 小字；
+ * 所有颜色取自 tokens.css，随 [data-theme] 深浅主题自动翻转。
+ */
+
+@import '../../tokens.css';
+
+.feedback__layout {
+  --docnav-width: 18rem;
+  display: grid;
+  grid-template-columns: var(--docnav-width) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.feedback__content {
+  min-width: 0;
+}
+
+@media (max-width: 1280px) {
+  .feedback__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── 两个独立页面之间的切换 tabs ── */
+.feedback__tabs {
+  display: flex;
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+}
+
+.feedback__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: 4px var(--space-md);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 20%, transparent);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--color-photo-muted);
+  text-decoration: none;
+}
+
+.feedback__tab:hover {
+  background: color-mix(in oklch, var(--color-photo-ink) 6%, transparent);
+  color: var(--color-photo-ink);
+}
+
+.feedback__tab.is-active {
+  border-color: var(--color-eco-bright);
+  background: color-mix(in oklch, var(--color-eco-bright) 12%, transparent);
+  color: var(--color-eco-bright);
+}
+
+.feedback__tab-count {
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-photo-ink) 8%, transparent);
+  font-size: var(--text-2xs);
+}
+
+.feedback__tab.is-active .feedback__tab-count {
+  background: color-mix(in oklch, var(--color-eco-bright) 20%, transparent);
+}
+
+/* ── 页头 ── */
+.feedback__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.feedback__heading {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.feedback__note {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--color-photo-muted);
+}
+
+.feedback__clear {
+  margin-left: auto;
+  padding: 2px var(--space-sm);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 20%, transparent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+  cursor: pointer;
+}
+
+.feedback__clear:hover {
+  background: color-mix(in oklch, var(--color-photo-ink) 6%, transparent);
+  color: var(--color-photo-ink);
+}
+
+/* ── 空态 ── */
+.feedback__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-xl) var(--space-md);
+  border: 1px dashed color-mix(in oklch, var(--color-photo-ink) 20%, transparent);
+  border-radius: var(--radius-card);
+  text-align: center;
+}
+
+.feedback__empty-icon {
+  font-size: var(--text-xl);
+  line-height: 1;
+  color: var(--color-eco-bright);
+}
+
+.feedback__empty-title {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.feedback__empty-hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--color-photo-muted);
+}
+
+.feedback__cta {
+  margin-top: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-eco-bright);
+  text-decoration: none;
+}
+
+.feedback__cta:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── 评论汇总：按文章分组 ── */
+.feedback__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.feedback__group {
+  padding: var(--space-md);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+  border-radius: var(--radius-card);
+}
+
+.feedback__group-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.feedback__group-title {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.feedback__group-title a {
+  color: var(--color-photo-ink);
+  text-decoration: none;
+}
+
+.feedback__group-title a:hover {
+  color: var(--color-eco-bright);
+}
+
+.feedback__group-title span {
+  color: var(--color-photo-muted);
+}
+
+.feedback__group-count {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-eco-bright);
+}
+
+.feedback__group-meta {
+  margin: var(--space-2xs) 0 var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+}
+
+.feedback__comments {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feedback__comment {
+  padding: var(--space-sm) 0;
+  border-top: 1px solid color-mix(in oklch, var(--color-photo-ink) 12%, transparent);
+}
+
+.feedback__comment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+}
+
+.feedback__comment-author {
+  color: var(--color-eco-bright);
+}
+
+.feedback__comment-remove {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--color-photo-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.feedback__comment-remove:hover {
+  color: var(--color-photo-ink);
+}
+
+.feedback__comment-text {
+  margin: var(--space-2xs) 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: var(--color-photo-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 投稿表单 ── */
+.feedback__warning {
+  margin: 0 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-left: 2px solid var(--color-eco-bright);
+  background: color-mix(in oklch, var(--color-eco-bright) 8%, transparent);
+  font-size: var(--text-xs);
+  line-height: 1.8;
+  color: var(--color-photo-muted);
+}
+
+.feedback__warning strong {
+  color: var(--color-photo-ink);
+}
+
+.feedback__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+  border-radius: var(--radius-card);
+}
+
+.feedback__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.feedback__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.feedback__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+  color: var(--color-photo-muted);
+}
+
+.feedback__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 20%, transparent);
+  border-radius: 6px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--color-photo-ink);
+}
+
+.feedback__input::placeholder {
+  color: var(--color-photo-muted);
+  opacity: 0.7;
+}
+
+.feedback__select {
+  cursor: pointer;
+}
+
+.feedback__textarea {
+  resize: vertical;
+}
+
+.feedback__form-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.feedback__counter {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+}
+
+.feedback__submit {
+  padding: 4px var(--space-md);
+  border: 1px solid var(--color-eco-bright);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-eco-bright) 12%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--color-eco-bright);
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.feedback__submit:hover {
+  background: color-mix(in oklch, var(--color-eco-bright) 24%, transparent);
+}
+
+.feedback__error,
+.feedback__ok {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.7;
+}
+
+.feedback__error {
+  color: var(--color-eco-bright);
+}
+
+.feedback__ok {
+  color: var(--color-photo-ink);
+}
+
+/* ── 我的投稿草稿 ── */
+.feedback__drafts {
+  margin-top: var(--space-xl);
+}
+
+.feedback__drafts-title {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.feedback__drafts-title span {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-eco-bright);
+}
+
+.feedback__drafts-empty {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-photo-muted);
+}
+
+.feedback__drafts-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+}
+
+.feedback__draft {
+  padding: var(--space-md) var(--space-xs);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+}
+
+.feedback__draft-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.feedback__draft-title {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: var(--color-photo-ink);
+}
+
+.feedback__draft-cat {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-eco-bright);
+}
+
+.feedback__draft-remove {
+  margin-left: auto;
+  flex-shrink: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.feedback__draft-meta,
+.feedback__draft-summary {
+  margin: var(--space-2xs) 0 0;
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--color-photo-muted);
+}
+
+.feedback__draft-details {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-xs);
+  color: var(--color-eco-bright);
+}
+
+.feedback__draft-details summary {
+  cursor: pointer;
+}
+
+.feedback__draft-body {
+  margin: var(--space-2xs) 0 0;
+  padding: var(--space-sm);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 12%, transparent);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--color-photo-ink);
+}
+
+/* ── 收尾 ── */
+.feedback__back {
+  display: inline-flex;
+  margin-top: var(--space-xl);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  color: var(--color-eco-bright);
+  text-decoration: none;
+}
+
+.feedback__back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.feedback__tab:focus-visible,
+.feedback__clear:focus-visible,
+.feedback__group-title a:focus-visible,
+.feedback__comment-remove:focus-visible,
+.feedback__input:focus-visible,
+.feedback__submit:focus-visible,
+.feedback__draft-remove:focus-visible,
+.feedback__draft-details summary:focus-visible,
+.feedback__cta:focus-visible,
+.feedback__back:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback__submit {
+    transition: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .feedback__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feedback__clear {
+    margin-left: 0;
+  }
+}
