@@ -152,6 +152,14 @@
     "file": "linuxP__同步.md"
   },
   {
+    "title": "一段 C 代码是怎么跑起来的？拆解 GCC 编译流程",
+    "category": "linuxP",
+    "excerpt": "从 gcc main.c -o main 出发，拆解预处理 → 编译 → 汇编 → 链接四道工序，并说明调试时为什么需要 -g 与 -O0。",
+    "minutes": 4,
+    "path": "linuxP/一段 C 代码是怎么跑起来的？拆解 GCC 编译流程.md",
+    "file": "linuxP__一段 C 代码是怎么跑起来的？拆解 GCC 编译流程.md"
+  },
+  {
     "title": "data",
     "category": "myproj",
     "excerpt": "Part1: crawl news_name title news_url url news_flow flow",
@@ -246,5 +254,165 @@
     "minutes": 3,
     "path": "web/ReactStart.md",
     "file": "web__ReactStart.md"
+  },
+  {
+    "title": "Shell 与环境变量：PATH、export 与持久化",
+    "category": "roadmap",
+    "excerpt": "补 PATH 查找、export 的子进程继承与配置文件持久化；不重复命令行 AI 工具的环境变量用法。",
+    "minutes": 8,
+    "path": "roadmap/Shell 与环境变量：PATH、export 与持久化.md",
+    "file": "roadmap__Shell 与环境变量：PATH、export 与持久化.md"
+  },
+  {
+    "title": "包管理器：依赖树、版本约束与锁文件",
+    "category": "roadmap",
+    "excerpt": "补依赖树、语义化版本范围、冲突成因与锁文件作用；不重复 Conda 与 npm 的安装操作。",
+    "minutes": 8,
+    "path": "roadmap/包管理器：依赖树、版本约束与锁文件.md",
+    "file": "roadmap__包管理器：依赖树、版本约束与锁文件.md"
+  },
+  {
+    "title": "sed 与 awk：按行替换和按列统计",
+    "category": "roadmap",
+    "excerpt": "补 sed 替换与 awk 按列统计，配合 grep 与管道组成日志流水线；正则语法见原笔记。",
+    "minutes": 7,
+    "path": "roadmap/sed 与 awk：按行替换和按列统计.md",
+    "file": "roadmap__sed 与 awk：按行替换和按列统计.md"
+  },
+  {
+    "title": "GDB 实操：断点、观察点与 core dump",
+    "category": "roadmap",
+    "excerpt": "补断点单步完整流程、watch 观察点与 core dump 事后调试；调试编译参数见站内 gcc 笔记。",
+    "minutes": 10,
+    "path": "roadmap/GDB 实操：断点、观察点与 core dump.md",
+    "file": "roadmap__GDB 实操：断点、观察点与 core dump.md"
+  },
+  {
+    "title": "进程地址空间四段式：代码段、数据段、堆与栈",
+    "category": "roadmap",
+    "excerpt": "补代码段、数据段、堆与栈的整体布局，解释为何不能返回局部指针以及全局变量的生命周期。",
+    "minutes": 8,
+    "path": "roadmap/进程地址空间四段式：代码段、数据段、堆与栈.md",
+    "file": "roadmap__进程地址空间四段式：代码段、数据段、堆与栈.md"
+  },
+  {
+    "title": "交叉编译：目标三元组与 sysroot",
+    "category": "roadmap",
+    "excerpt": "补 arch-vendor-os 三元组、sysroot 头文件库镜像与产物校验；CMake toolchain 写法见原笔记。",
+    "minutes": 8,
+    "path": "roadmap/交叉编译：目标三元组与 sysroot.md",
+    "file": "roadmap__交叉编译：目标三元组与 sysroot.md"
+  },
+  {
+    "title": "归档与压缩：tar、cpio 与 gzip 的分工",
+    "category": "roadmap",
+    "excerpt": "补打包与压缩的区别、tar 与 cpio 的流式差异，解释 initramfs 为何选用 cpio。",
+    "minutes": 7,
+    "path": "roadmap/归档与压缩：tar、cpio 与 gzip 的分工.md",
+    "file": "roadmap__归档与压缩：tar、cpio 与 gzip 的分工.md"
+  },
+  {
+    "title": "从加电到 systemd：initramfs 为什么存在",
+    "category": "roadmap",
+    "excerpt": "补 UEFI 到 GRUB、内核、initramfs、switch_root 与 systemd 全链，解释驱动模块的先后难题。",
+    "minutes": 9,
+    "path": "roadmap/从加电到 systemd：initramfs 为什么存在.md",
+    "file": "roadmap__从加电到 systemd：initramfs 为什么存在.md"
+  },
+  {
+    "title": "读反汇编：从函数序言定位参数与返回值",
+    "category": "roadmap",
+    "excerpt": "补先认序言尾声、再看参数与返回值的阅读方法；指令表见站内汇编速查。",
+    "minutes": 8,
+    "path": "roadmap/读反汇编：从函数序言定位参数与返回值.md",
+    "file": "roadmap__读反汇编：从函数序言定位参数与返回值.md"
+  },
+  {
+    "title": "LSP 是怎么让编辑器懂代码的",
+    "category": "roadmap",
+    "excerpt": "补 client 与 server 分工、JSON-RPC 报文与符号索引，解释补全为何要等、为何不准。",
+    "minutes": 8,
+    "path": "roadmap/LSP 是怎么让编辑器懂代码的.md",
+    "file": "roadmap__LSP 是怎么让编辑器懂代码的.md"
+  },
+  {
+    "title": "函数调用与栈帧：参数、返回地址与 System V AMD64",
+    "category": "roadmap",
+    "excerpt": "新建：栈帧结构、前六个参数寄存器、返回地址与递归栈溢出，附 GDB 现场查看方法。",
+    "minutes": 10,
+    "path": "roadmap/函数调用与栈帧：参数、返回地址与 System V AMD64.md",
+    "file": "roadmap__函数调用与栈帧：参数、返回地址与 System V AMD64.md"
+  },
+  {
+    "title": "静态库与动态库：.a、.so 与三个路径参数",
+    "category": "roadmap",
+    "excerpt": "新建：ar 打包、fPIC 共享库、ldd 与运行期找库，一次讲清三个路径参数分别管哪一步。",
+    "minutes": 9,
+    "path": "roadmap/静态库与动态库：.a、.so 与三个路径参数.md",
+    "file": "roadmap__静态库与动态库：.a、.so 与三个路径参数.md"
+  },
+  {
+    "title": "目标文件与 ELF：section、segment 与符号表",
+    "category": "roadmap",
+    "excerpt": "新建：目标文件内部结构、section 与 segment 的分工、符号含义与 readelf 速查。",
+    "minutes": 9,
+    "path": "roadmap/目标文件与 ELF：section、segment 与符号表.md",
+    "file": "roadmap__目标文件与 ELF：section、segment 与符号表.md"
+  },
+  {
+    "title": "STM32 外设入门：时钟、GPIO 与三种开发方式",
+    "category": "roadmap",
+    "excerpt": "新建：开时钟、配 GPIO、点灯三步，中断定时器与通信概览，对比寄存器、标准库与 HAL。",
+    "minutes": 11,
+    "path": "roadmap/STM32 外设入门：时钟、GPIO 与三种开发方式.md",
+    "file": "roadmap__STM32 外设入门：时钟、GPIO 与三种开发方式.md"
+  },
+  {
+    "title": "系统调用：用户态如何请内核代劳",
+    "category": "roadmap",
+    "excerpt": "新建：用户态与内核态边界、C 库与系统调用的对应、陷入过程与 strace 实战。",
+    "minutes": 9,
+    "path": "roadmap/系统调用：用户态如何请内核代劳.md",
+    "file": "roadmap__系统调用：用户态如何请内核代劳.md"
+  },
+  {
+    "title": "虚拟内存与分页：MMU、页表与写时复制",
+    "category": "roadmap",
+    "excerpt": "新建：MMU 地址翻译、页与缺页中断、fork 写时复制，用进程映射文件现场观察。",
+    "minutes": 10,
+    "path": "roadmap/虚拟内存与分页：MMU、页表与写时复制.md",
+    "file": "roadmap__虚拟内存与分页：MMU、页表与写时复制.md"
+  },
+  {
+    "title": "栈溢出与三种防护：canary、NX、ASLR",
+    "category": "roadmap",
+    "excerpt": "新建：返回地址被覆盖的原理、三种防护各挡什么，以及边界检查才是根治。",
+    "minutes": 9,
+    "path": "roadmap/栈溢出与三种防护：canary、NX、ASLR.md",
+    "file": "roadmap__栈溢出与三种防护：canary、NX、ASLR.md"
+  },
+  {
+    "title": "链接器与重定位：符号解析和链接脚本",
+    "category": "roadmap",
+    "excerpt": "新建：未定义符号如何被解析、重定位表怎么填地址、强弱符号规则与嵌入式链接脚本。",
+    "minutes": 10,
+    "path": "roadmap/链接器与重定位：符号解析和链接脚本.md",
+    "file": "roadmap__链接器与重定位：符号解析和链接脚本.md"
+  },
+  {
+    "title": "设备节点：字符设备、块设备与主次设备号",
+    "category": "roadmap",
+    "excerpt": "新建：dev 目录下的门牌号、主次设备号、字符与块设备差异，以及到驱动的通路。",
+    "minutes": 8,
+    "path": "roadmap/设备节点：字符设备、块设备与主次设备号.md",
+    "file": "roadmap__设备节点：字符设备、块设备与主次设备号.md"
+  },
+  {
+    "title": "中断与实时性：ISR 为什么要短",
+    "category": "roadmap",
+    "excerpt": "新建：中断向量表、优先级与嵌套、清标志、volatile 与临界区，给出上下半部代码范式。",
+    "minutes": 9,
+    "path": "roadmap/中断与实时性：ISR 为什么要短.md",
+    "file": "roadmap__中断与实时性：ISR 为什么要短.md"
   }
 ]

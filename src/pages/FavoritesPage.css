@@ -1,0 +1,242 @@
+/* FavoritesPage — 我的收藏（/favorites）
+ * 与归档页同款左中两列栅格与卡片描边，只使用 tokens.css 现有令牌，
+ * 随全站深浅主题自动翻转；无多余动画。
+ */
+
+@import '../../tokens.css';
+
+/* 与 PopularPage.css / ArticlePage.css / ArchivePage.css 共用 --docnav-width；
+ * <1280px 左栏由 PopularDocNav 收起为抽屉，栅格退回单列。 */
+.favorites__layout {
+  --docnav-width: 18rem;
+  display: grid;
+  grid-template-columns: var(--docnav-width) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.favorites__content {
+  min-width: 0;
+}
+
+@media (max-width: 1280px) {
+  .favorites__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.favorites__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.favorites__heading {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.favorites__note {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--color-photo-muted);
+}
+
+.favorites__clear {
+  margin-left: auto;
+  padding: 2px var(--space-sm);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 20%, transparent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
+  color: var(--color-photo-muted);
+  cursor: pointer;
+}
+
+.favorites__clear:hover {
+  background: color-mix(in oklch, var(--color-photo-ink) 6%, transparent);
+  color: var(--color-photo-ink);
+}
+
+.favorites__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-xl) var(--space-md);
+  border: 1px dashed color-mix(in oklch, var(--color-photo-ink) 20%, transparent);
+  border-radius: var(--radius-card);
+  text-align: center;
+}
+
+.favorites__empty-star {
+  font-size: var(--text-xl);
+  line-height: 1;
+  color: var(--color-eco-bright);
+}
+
+.favorites__empty-title {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.favorites__empty-hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--color-photo-muted);
+}
+
+.favorites__cta {
+  margin-top: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--color-eco-bright);
+  text-decoration: none;
+}
+
+.favorites__cta:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.favorites__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+}
+
+.favorites__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding: var(--space-md) var(--space-xs);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+}
+
+.favorites__row-main {
+  min-width: 0;
+  max-width: 72ch;
+}
+
+.favorites__title {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.favorites__title-link {
+  color: var(--color-photo-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.favorites__title-link:hover {
+  color: var(--color-eco-bright);
+}
+
+.favorites__excerpt {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--color-photo-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.favorites__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+  color: var(--color-photo-muted);
+}
+
+.favorites__cat {
+  color: var(--color-eco-bright);
+}
+
+/* 取消收藏：实心星 + 文字，hover 时转为描边态，与详情页星标呼应 */
+.favorites__remove {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  flex-shrink: 0;
+  padding: 4px var(--space-sm);
+  border: 1px solid color-mix(in oklch, var(--color-eco-bright) 40%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-eco-bright) 12%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
+  color: var(--color-eco-bright);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.favorites__remove:hover {
+  background: color-mix(in oklch, var(--color-eco-bright) 22%, transparent);
+}
+
+.favorites__remove > span:first-child {
+  font-size: var(--text-sm);
+  line-height: 1;
+}
+
+.favorites__clear:focus-visible,
+.favorites__remove:focus-visible,
+.favorites__title-link:focus-visible,
+.favorites__cta:focus-visible,
+.favorites__back:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
+
+.favorites__back {
+  display: inline-flex;
+  margin-top: var(--space-xl);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  color: var(--color-eco-bright);
+  text-decoration: none;
+}
+
+.favorites__back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorites__remove {
+    transition: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .favorites__item {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .favorites__clear {
+    margin-left: 0;
+  }
+}
