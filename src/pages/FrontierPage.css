@@ -1,0 +1,453 @@
+/* FrontierPage — 知识普及栏目首页（/popular；原 /frontier 已并入本页）
+ * 与学习路线 / 归档 / 收藏页同款左中两列栅格、卡片描边与胶囊标签，
+ * 只使用 tokens.css 现有令牌，随全站深浅主题自动翻转；无额外动画依赖。
+ */
+
+@import '../../tokens.css';
+
+.frontier__layout {
+  --docnav-width: 18rem;
+  display: grid;
+  grid-template-columns: var(--docnav-width) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.frontier__content {
+  min-width: 0;
+}
+
+@media (max-width: 1280px) {
+  .frontier__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── 页头 ─────────────────────────────────────────────────────────── */
+.frontier__head {
+  margin-bottom: var(--space-lg);
+}
+
+.frontier__heading {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.frontier__lede {
+  margin: 0 0 var(--space-xs);
+  max-width: 68ch;
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: var(--color-photo-muted);
+}
+
+.frontier__disclaimer {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-left: 3px solid var(--color-eco-bright);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  background: color-mix(in oklch, var(--color-photo-ink) 5%, transparent);
+  font-size: var(--text-xs);
+  line-height: 1.75;
+  color: var(--color-photo-muted);
+}
+
+.frontier__disclaimer strong {
+  color: var(--color-photo-ink);
+}
+
+/* ── 统计 ─────────────────────────────────────────────────────────── */
+.frontier__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-md);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 16%, transparent);
+  border-radius: var(--radius-card);
+}
+
+.frontier__stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  font-family: var(--font-mono);
+}
+
+.frontier__stat b {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-photo-ink);
+}
+
+.frontier__stat span {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
+  color: var(--color-photo-muted);
+}
+
+.frontier__stat.is-linked b {
+  color: var(--color-eco-bright);
+}
+
+.frontier__bar {
+  display: flex;
+  flex: 1 1 10rem;
+  min-width: 8rem;
+  height: 6px;
+  gap: 2px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: color-mix(in oklch, var(--color-photo-ink) 10%, transparent);
+}
+
+.frontier__bar-seg {
+  background: var(--color-eco-bright);
+}
+
+.frontier__bar-empty {
+  background: color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+}
+
+/* ── 工具条：方向筛选 ─────────────────────────────────────────────── */
+.frontier__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.frontier__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.frontier__filter {
+  padding: 3px var(--space-sm);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 20%, transparent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.02em;
+  color: var(--color-photo-muted);
+  cursor: pointer;
+}
+
+.frontier__filter span {
+  opacity: 0.7;
+}
+
+.frontier__filter:hover {
+  background: color-mix(in oklch, var(--color-photo-ink) 6%, transparent);
+  color: var(--color-photo-ink);
+}
+
+.frontier__filter.is-active {
+  border-color: var(--color-eco-bright);
+  background: color-mix(in oklch, var(--color-eco-bright) 14%, transparent);
+  color: var(--color-photo-ink);
+}
+
+.frontier__filter-hint {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+}
+
+/* ── 方向 ─────────────────────────────────────────────────────────── */
+.frontier__direction {
+  margin-bottom: var(--space-xl);
+  scroll-margin-top: var(--space-xl);
+}
+
+.frontier__dir-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-sm);
+  padding-bottom: var(--space-xs);
+  margin-bottom: var(--space-sm);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
+}
+
+.frontier__dir-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.frontier__dir-ordinal {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-eco-bright);
+}
+
+.frontier__dir-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+}
+
+.frontier__dir-intro {
+  margin: 0 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  max-width: 76ch;
+  border-radius: var(--radius-card);
+  background: color-mix(in oklch, var(--color-photo-ink) 3%, transparent);
+  font-size: var(--text-xs);
+  line-height: 1.85;
+  color: var(--color-photo-muted);
+}
+
+.frontier__dir-intro strong {
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+/* ── 选题卡片（四段式） ───────────────────────────────────────────── */
+.frontier__topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 64rem) {
+  .frontier__topics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.frontier__topic {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  padding: var(--space-md);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 16%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklch, var(--color-photo-ink) 3%, transparent);
+  scroll-margin-top: var(--space-xl);
+}
+
+.frontier__topic-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-2xs);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+}
+
+.frontier__topic-no {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-eco-bright);
+}
+
+.frontier__topic-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-photo-ink);
+}
+
+.frontier__parts {
+  margin: 0;
+}
+
+.frontier__part {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  gap: var(--space-xs);
+  padding: var(--space-2xs) 0;
+  border-top: 1px dashed color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+}
+
+.frontier__part:first-child {
+  border-top: 0;
+}
+
+.frontier__part dt {
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  line-height: 1.8;
+  color: var(--color-eco-bright);
+  white-space: nowrap;
+}
+
+.frontier__part dd {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--text-xs);
+  line-height: 1.8;
+  color: var(--color-photo-muted);
+  overflow-wrap: anywhere;
+}
+
+.frontier__part dd strong {
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.frontier__concepts {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0 0 0 var(--space-sm);
+  list-style: none;
+}
+
+.frontier__concepts li {
+  position: relative;
+  line-height: 1.8;
+}
+
+.frontier__concepts li::before {
+  content: '·';
+  position: absolute;
+  left: calc(-1 * var(--space-sm));
+  color: var(--color-eco-bright);
+}
+
+.frontier__term {
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.frontier__code {
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: color-mix(in oklch, var(--color-photo-ink) 8%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  color: var(--color-photo-ink);
+}
+
+/* ── 站内笔记链接 ─────────────────────────────────────────────────── */
+.frontier__notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-xs);
+  margin-top: auto;
+  padding-top: var(--space-2xs);
+  border-top: 1px dashed color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
+}
+
+.frontier__notes-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+}
+
+.frontier__notes-empty {
+  font-size: var(--text-2xs);
+  color: var(--color-photo-muted);
+  opacity: 0.75;
+}
+
+.frontier__note {
+  font-size: var(--text-2xs);
+  color: var(--color-eco-bright);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.frontier__note:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── 用法建议 ─────────────────────────────────────────────────────── */
+.frontier__usage {
+  padding-top: var(--space-md);
+  border-top: 1px solid color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
+}
+
+.frontier__usage-title {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-photo-ink);
+}
+
+.frontier__usage-list {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding-left: var(--space-lg);
+  font-size: var(--text-xs);
+  line-height: 1.85;
+  color: var(--color-photo-muted);
+}
+
+.frontier__usage-list strong {
+  color: var(--color-photo-ink);
+}
+
+.frontier__usage-note {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--text-2xs);
+  line-height: 1.75;
+  color: var(--color-photo-muted);
+}
+
+.frontier__back {
+  display: inline-flex;
+  margin-top: var(--space-lg);
+  font-size: var(--text-xs);
+  color: var(--color-photo-muted);
+  text-decoration: none;
+}
+
+.frontier__back:hover {
+  color: var(--color-photo-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── 窄屏：四段式标签与内容改为堆叠 ───────────────────────────────── */
+@media (max-width: 40rem) {
+  .frontier__part {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .frontier__part dt {
+    padding-top: 0;
+  }
+}
+
+/* ── 焦点可见性 / 降级 ────────────────────────────────────────────── */
+.frontier__filter:focus-visible,
+.frontier__note:focus-visible,
+.frontier__back:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frontier__topic,
+  .frontier__direction {
+    scroll-behavior: auto;
+  }
+}

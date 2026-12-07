@@ -1,0 +1,31 @@
+/* PopularSidebar — 知识普及右侧栏（30% / sticky）
+ * 作用域仅限 .popular__aside 及其后代，不影响其他页面。
+ * 颜色/间距/字号全部取自 tokens.css，暗底与浅色主题由变量自动切换。
+ * 「最新发布」「热门科普」已分别迁至 /archive 与 /hot，
+ * 本文件现在只保留栏目简介的样式。
+ */
+
+@import '../../tokens.css';
+
+.popular__aside {
+  position: sticky;
+  /* 滚动时贴住视口顶部；内容超高时在面板内部滚动，不把页面撑长。 */
+  top: 0;
+  align-self: start;
+  min-width: 0;
+  max-height: 100svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-lg);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklch, var(--color-photo-ink) 4%, transparent);
+}
+
+.popular__intro {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--color-photo-muted);
+}
