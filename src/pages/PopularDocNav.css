@@ -1,0 +1,502 @@
+/* PopularDocNav — 知识普及 · 一体化左侧栏
+ * 按参考图归纳整理：① 搜索 → ② 分类 → ③ 常用标签 → ④ 快捷入口。
+ * 作用域仅限 .docnav* 类名，不影响其他页面。
+ * 配色全部取自 tokens.css 的「暗底系」变量：html[data-theme='light']
+ * 翻转这些变量后，深浅主题自动适配，无需第二套规则。
+ * 刻意不使用 transition / transform / keyframes：折叠、hover、抽屉均为即时切换。
+ */
+
+@import '../../tokens.css';
+
+/* ── 常驻左栏（≥1280px）：固定宽度 + sticky 吸顶 + 内部独立滚动 ──
+ * 宽度由父级 --docnav-width 单源控制；父级 grid 第一列用同一个值。 */
+.docnav__dock {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  width: var(--docnav-width, 18rem);
+  max-height: 100svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid color-mix(in oklch, var(--color-photo-ink) 12%, transparent);
+  background: var(--color-paper-dark);
+}
+
+.docnav {
+  padding: var(--space-lg) var(--space-md) var(--space-3xl);
+}
+
+.docnav__block {
+  margin-bottom: var(--space-xl);
+}
+
+/* 板块小标题：小号 mono + 大字距，参考图里的「分类 / 常用标签」 */
+.docnav__section-title {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--color-photo-muted);
+}
+
+/* ── ① 全局搜索 ── */
+.docnav__search-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 42px;
+  padding: 0 var(--space-sm);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--color-photo-ink) 4%, transparent);
+}
+
+.docnav__search-box:focus-within {
+  border-color: var(--color-eco-bright);
+}
+
+.docnav__search-icon {
+  flex: none;
+  font-size: var(--text-md);
+  line-height: 1;
+  color: var(--color-photo-muted);
+}
+
+.docnav__search-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-photo-ink);
+  outline: none;
+}
+
+.docnav__search-input::placeholder {
+  color: var(--color-photo-muted);
+}
+
+/* 浏览器原生清除按钮与自定义按钮重复，隐藏前者 */
+.docnav__search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.docnav__search-clear {
+  flex: none;
+  border: 0;
+  background: none;
+  font-size: var(--text-md);
+  line-height: 1;
+  color: var(--color-photo-muted);
+  cursor: pointer;
+}
+
+.docnav__search-clear:hover {
+  color: var(--color-photo-ink);
+}
+
+/* 结果内联展开：侧栏本身 overflow-y:auto，absolute 下拉会被裁掉 */
+.docnav__search-results {
+  margin: var(--space-2xs) 0 0;
+  padding: var(--space-2xs) 0;
+  max-height: 18rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
+  border-radius: 8px;
+  background: var(--color-paper-dark);
+}
+
+.docnav__search-result {
+  display: block;
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--color-photo-ink);
+  text-decoration: none;
+}
+
+.docnav__search-result:hover,
+.docnav__search-result:focus-visible {
+  background: color-mix(in oklch, var(--color-photo-ink) 8%, transparent);
+  outline: none;
+}
+
+.docnav__search-result-title {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.docnav__search-result-snippet {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-photo-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.docnav__search-empty {
+  padding: var(--space-sm);
+  font-size: var(--text-xs);
+  color: var(--color-photo-muted);
+}
+
+/* ── ② 分类分组：原生 <details>/<summary> 折叠 ── */
+.docnav__group + .docnav__group {
+  margin-top: var(--space-2xs);
+}
+
+.docnav__group-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 38px;
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: 6px;
+  list-style: none;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-photo-ink);
+  cursor: pointer;
+}
+
+/* 隐藏浏览器原生三角，改用 chevron 字符 */
+.docnav__group-title::-webkit-details-marker {
+  display: none;
+}
+
+.docnav__group-title::marker {
+  content: '';
+}
+
+.docnav__group-title:hover {
+  background: color-mix(in oklch, var(--color-photo-ink) 8%, transparent);
+}
+
+.docnav__group-title:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
+
+.docnav__group-title.is-current .docnav__group-name {
+  color: var(--color-eco-bright);
+}
+
+.docnav__chevron {
+  flex: none;
+  width: 0.9em;
+  font-size: var(--text-xs);
+  color: var(--color-photo-muted);
+}
+
+.docnav__group-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.docnav__group-count {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-photo-muted);
+}
+
+/* ── 子项：缩进 + hover 浅底 + 当前文档高亮 ── */
+.docnav__items {
+  margin: 0 0 var(--space-xs);
+  padding: 0 0 0 var(--space-lg);
+  list-style: none;
+}
+
+.docnav__item {
+  position: relative;
+  display: block;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: 6px;
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--color-photo-muted);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.docnav__item:hover {
+  background: color-mix(in oklch, var(--color-photo-ink) 8%, transparent);
+  color: var(--color-photo-ink);
+}
+
+.docnav__item:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 1px;
+}
+
+.docnav__item.is-active {
+  background: color-mix(in oklch, var(--color-eco-bright) 14%, transparent);
+  color: var(--color-eco-bright);
+  font-weight: 600;
+}
+
+.docnav__item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--space-2xs);
+  bottom: var(--space-2xs);
+  width: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-eco-bright);
+}
+
+/* ── ③ 常用标签：描边胶囊 + 多选高亮 ── */
+.docnav__hint {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--color-photo-muted);
+}
+
+.docnav__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.docnav__tag {
+  min-height: 30px;
+  padding: 2px var(--space-sm);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 22%, transparent);
+  border-radius: var(--radius-pill);
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.02em;
+  color: var(--color-photo-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.docnav__tag:hover {
+  background: color-mix(in oklch, var(--color-photo-ink) 8%, transparent);
+  color: var(--color-photo-ink);
+}
+
+.docnav__tag.is-selected {
+  border-color: var(--color-eco-bright);
+  background: color-mix(in oklch, var(--color-eco-bright) 14%, transparent);
+  color: var(--color-eco-bright);
+}
+
+.docnav__tag-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.docnav__clear {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-eco-bright);
+  cursor: pointer;
+}
+
+.docnav__clear:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.docnav__count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-photo-muted);
+}
+
+/* ── ④ 快捷入口 ── */
+.docnav__quick {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 0;
+  padding-top: var(--space-sm);
+  border-top: 1px solid color-mix(in oklch, var(--color-photo-ink) 12%, transparent);
+}
+
+.docnav__quick-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: var(--space-2xs) var(--space-xs);
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  text-align: left;
+  text-decoration: none;
+  color: var(--color-photo-muted);
+  cursor: pointer;
+}
+
+.docnav__quick-item:hover {
+  background: color-mix(in oklch, var(--color-photo-ink) 8%, transparent);
+  color: var(--color-photo-ink);
+}
+
+.docnav__quick-item.is-active {
+  color: var(--color-eco-bright);
+}
+
+/* 收藏数量角标：靠右对齐，与「常用标签」计数同款 mono 小字。
+ * 有收藏时左侧图标由 ☆ 变 ★，二者都由 useFavorites 快照驱动。 */
+.docnav__quick-badge {
+  margin-left: auto;
+  min-width: 1.25rem;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-eco-bright) 16%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  line-height: 1.6;
+  text-align: center;
+  color: var(--color-eco-bright);
+}
+
+.docnav__quick-icon {
+  flex: none;
+  width: 1.1rem;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-photo-muted);
+}
+
+.docnav__search-clear:focus-visible,
+.docnav__tag:focus-visible,
+.docnav__clear:focus-visible,
+.docnav__quick-item:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
+
+/* ── ⑤ 栏目简介（原右侧栏迁入，恒在侧栏最下方）── */
+.docnav__intro {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid color-mix(in oklch, var(--color-photo-ink) 12%, transparent);
+}
+
+.docnav__intro-text {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--color-photo-muted);
+}
+
+/* ── 抽屉态（<1280px）：portal 到 body，避开 ScrollMask 的 clip-path ── */
+.docnav__toggle {
+  position: fixed;
+  left: var(--space-md);
+  bottom: var(--space-md);
+  z-index: 130;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid color-mix(in oklch, var(--color-eco-bright) 45%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-dark);
+  color: var(--color-photo-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.docnav__toggle:hover {
+  background: color-mix(in oklch, var(--color-eco-bright) 14%, var(--color-paper-dark));
+}
+
+.docnav__toggle:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
+
+.docnav__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: color-mix(in oklch, var(--color-ink) 55%, transparent);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.docnav__scrim.is-open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.docnav__drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 125;
+  width: min(20rem, 86vw);
+  max-height: 100svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid color-mix(in oklch, var(--color-photo-ink) 14%, transparent);
+  background: var(--color-paper-dark);
+  visibility: hidden;
+}
+
+.docnav__drawer.is-open {
+  visibility: visible;
+}
+
+.docnav__drawer .docnav {
+  padding-top: var(--space-3xl);
+}
+
+.docnav__close {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-photo-ink);
+  font-size: var(--text-md);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.docnav__close:hover {
+  background: color-mix(in oklch, var(--color-photo-ink) 8%, transparent);
+}
+
+.docnav__close:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
