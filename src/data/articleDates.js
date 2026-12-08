@@ -37,7 +37,6 @@ export const ARTICLE_DATES = {
   'myproj__full stack.md': '2026-11-17T03:34:12.060Z',
   'tool__Algorithm.md': '2026-11-17T03:34:12.061Z',
   'tool__git.md': '2026-11-17T03:34:12.062Z',
-  'tool__temp.md': '2026-11-17T03:34:12.063Z',
   'tool__yolov10.md': '2026-11-17T03:34:12.065Z',
   'web__API.md': '2026-11-17T03:34:12.068Z',
   'web__Backend.md': '2026-11-17T03:34:12.070Z',
