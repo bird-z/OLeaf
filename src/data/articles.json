@@ -192,14 +192,6 @@
     "file": "tool__git.md"
   },
   {
-    "title": "temp",
-    "category": "tool",
-    "excerpt": "为什么有流量部 流量部就是线上市场的最前端，线上市场的学生从何处而来 ， 就是我们流量部 ，校区的结果从何而来，就是我们流量部， 流量部决定团队伙伴的结果，流量部决定校区的结果，帮…",
-    "minutes": 2,
-    "path": "tool/temp.md",
-    "file": "tool__temp.md"
-  },
-  {
     "title": "yolov10",
     "category": "tool",
     "excerpt": "Conda 是一个开源的包管理系统和环境管理系统，用于安装多个版本的软件包及其依赖关系，并在它们之间轻松切换。它是数据科学和机器学习领域的标准工具之一。",
