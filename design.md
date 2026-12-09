@@ -448,6 +448,20 @@
     新增 event / partner 两组；间距与颜色全部取自 `tokens.css`，未新增令牌。
   - 验证：`pnpm build`（含 fonts:check）、`pnpm lint` 通过（仅存量 button.tsx 告警）。
 
+- 2026-12-09 · 科学与工程页活动列表改三栏卡片（回应 PC 端「偏空」的评审意见）：
+  - 背景：评审反馈桌面端条目之间只有一条横线、整行文字拉得过宽、右侧留大片空白，
+    建议改成有边框的卡片并配图；手机端为单列堆叠，无此问题。
+  - 版式：活动条目由细线列表改为带边框卡片（1px 细线 + `--radius-card`，悬停时
+    边框转 `--color-accent-bright`），卡内三栏 `17rem 图片 / 1fr 正文 / 13rem 落款`；
+    ≤1080px 落款列折到卡片底部横跨整行，≤640px 退化为图上文下。
+  - 不套用活动页的三列竖卡：`/events` 已是照片墙，`PageShell` 要求每页一种宏观
+    结构，故采用横卡（报纸 credit 版式：左图、中文、右落款）与他页区分。
+  - 可读性：正文 `--text-sm` 提到 `--text-base`，每行约 60 字。
+  - 数据：2026.10.24 的两条报道（TRAE Meetup 与首期「数智沙龙」）确认为同一场
+    活动，合并为一条；补两张实拍图 `science-camp.jpg`、`science-carnival.jpg`，
+    占位卡清零；科普嘉年华日期由「第二届」改为 `2026.06`，届次移入标题。
+  - 验证：`pnpm build`（含 fonts:check）、`pnpm lint` 通过（仅存量 button.tsx 告警）。
+
 ## 13.AGENT>
 Agent:
 默认不调用视觉模型检查:compile是例外，允许对可视
