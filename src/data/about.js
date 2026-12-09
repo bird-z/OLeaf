@@ -23,24 +23,44 @@ export const ABOUT_MILESTONES = [
   {
     year: '2025.09',
     event: '协会成立，第一次全体（扩大）会议召开，章程正式发布。',
+    image: 'psc',
+    caption: '第一次全体（扩大）会议合影',
   },
   {
     year: '2025.10',
     event: '第六届科技文化节期间，举办第一届「黑客松」AI 创作大赛。',
+    image: 'hackathon',
+    caption: '第一届「黑客松」AI 创作大赛现场',
   },
   {
     year: '2026.06',
     event:
       '与绿源协会、化学+科普协会联合承办第二届「土壤·湿地·生命」科普作品展播暨趣味科普嘉年华，保育院教师共同参与。',
+    image: 'kids',
+    caption: '趣味科普嘉年华合影',
   },
   {
     year: '2026.10',
     event:
       '与工学院 AI 人工智能科普社联合承办「生生不息」AI 科普创作训练营，覆盖 14 个学院、900 余名同学参训。',
+    image: 'aiCamp',
+    caption: 'AI 科普创作训练营现场',
   },
 ];
 
 import charterPdf from '../assets/docs/charter.pdf?url';
+import pscImg from '../assets/psc.jpg?url';
+import hackathonImg from '../assets/hackathon.jpg?url';
+import kidsImg from '../assets/wall-science-kids.webp?url';
+import aiCampImg from '../assets/wall-hackathon-code.webp?url';
+
+/* 大事记封面图：仓库内已有素材，按 event 的 image 键取用。 */
+export const MILESTONE_IMAGES = {
+  psc: pscImg,
+  hackathon: hackathonImg,
+  kids: kidsImg,
+  aiCamp: aiCampImg,
+};
 
 export const ABOUT_CHARTER = {
   label: '生物启扉协会章程',
