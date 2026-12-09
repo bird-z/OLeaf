@@ -2,7 +2,10 @@
  * 暗场页（PageShell 底色 --color-paper-dark），配色一律取暗底令牌：
  *   --color-photo-ink / --color-photo-muted 正文，--color-eco-bright 强调（accent=eco），
  *   --color-photo-warm 标题。分隔线用 ink 低透明度混合。
- * 版式：简介走「编者按」窄栏（限 62ch 行长），大事记走左侧年份轨，章程走整行入口卡。
+ * 版式：
+ *   - 简介宽屏走「左文右图」两栏（左编者按窄栏 46~62ch，右会议合影），窄屏回落单栏；
+ *   - 大事记宽屏走「左年份轨 + 右图文卡」（缩略图 + 事件 + 图注），窄屏年份堆叠；
+ *   - 章程整行入口卡，宽屏加 § 徽标。全部用语义令牌，随明暗主题自适应。
  */
 
 @import '../../tokens.css';
@@ -48,8 +51,16 @@
   min-width: 0;
 }
 
-/* ── 01 简介：编者按 ── */
+/* ── 01 简介：宽屏左文右图两栏 ── */
 .about-page__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  min-width: 0;
+  align-items: start;
+}
+
+.about-page__intro-main {
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
@@ -99,7 +110,45 @@
   color: var(--color-eco-bright);
 }
 
-/* ── 02 大事记：左年份轨 + 右事件 ── */
+/* 简介配图：细框 + 留白 + 右对齐图注 */
+.about-page__intro-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.about-page__intro-frame {
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
+  background: color-mix(in oklch, var(--color-photo-ink) 3%, transparent);
+  padding: var(--space-2xs);
+}
+
+.about-page__intro-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-page__intro-figure figcaption {
+  margin-top: var(--space-xs);
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.2em;
+  color: color-mix(in oklch, var(--color-photo-muted) 70%, transparent);
+}
+
+/* 宽屏（≥900px）：简介两栏，图占约 42% */
+@media (min-width: 900px) {
+  .about-page__intro {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--space-3xl);
+    align-items: center;
+  }
+}
+
+/* ── 02 大事记：左年份轨 + 右图文卡 ── */
 .about-milestones {
   margin: 0;
   padding: 0;
@@ -112,7 +161,7 @@
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
   gap: var(--space-lg);
-  align-items: baseline;
+  align-items: start;
   padding: var(--space-md) 0;
   border-top: 1px solid color-mix(in oklch, var(--color-photo-ink) 10%, transparent);
 }
@@ -128,6 +177,47 @@
   letter-spacing: 0.1em;
   color: var(--color-eco-bright);
   font-variant-numeric: tabular-nums;
+  padding-top: var(--space-xs);
+}
+
+.about-milestones__card {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: center;
+  min-width: 0;
+  padding: var(--space-sm);
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 12%, transparent);
+  background: color-mix(in oklch, var(--color-photo-ink) 3%, transparent);
+  transition:
+    border-color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
+}
+
+.about-milestones__card:hover {
+  border-color: color-mix(in oklch, var(--color-eco-bright) 50%, transparent);
+  background: color-mix(in oklch, var(--color-eco-bright) 5%, transparent);
+}
+
+.about-milestones__thumb {
+  min-width: 0;
+  border: 1px solid color-mix(in oklch, var(--color-photo-ink) 12%, transparent);
+  overflow: hidden;
+}
+
+.about-milestones__thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-milestones__content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
 }
 
 .about-milestones__event {
@@ -138,11 +228,17 @@
   overflow-wrap: anywhere;
 }
 
+.about-milestones__caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.14em;
+  color: color-mix(in oklch, var(--color-photo-muted) 78%, transparent);
+}
+
 /* ── 03 章程：整行入口卡 ── */
 .about-charter {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-lg);
   padding: var(--space-lg) var(--space-xl);
   border: 1px solid color-mix(in oklch, var(--color-photo-ink) 18%, transparent);
@@ -164,11 +260,25 @@ a.about-charter:focus-visible {
   outline-offset: 3px;
 }
 
+.about-charter__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid color-mix(in oklch, var(--color-eco-bright) 45%, transparent);
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-eco-bright);
+}
+
 .about-charter__text {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
   min-width: 0;
+  flex: 1;
 }
 
 .about-charter__label {
@@ -207,7 +317,7 @@ a.about-charter:hover .about-charter__arrow {
   color: var(--color-photo-muted);
 }
 
-/* ── 窄屏（≤640px，覆盖 375px 验收宽度）：年份轨改上下堆叠 ── */
+/* ── 窄屏（≤640px，覆盖 375px 验收宽度）：单栏堆叠 ── */
 @media (max-width: 640px) {
   .about-page {
     gap: var(--space-2xl);
@@ -220,11 +330,27 @@ a.about-charter:hover .about-charter__arrow {
 
   .about-milestones__item {
     grid-template-columns: 1fr;
-    gap: var(--space-2xs);
-    padding: var(--space-sm) 0;
+    gap: var(--space-sm);
+    padding: var(--space-lg) 0;
+  }
+
+  .about-milestones__year {
+    padding-top: 0;
+  }
+
+  .about-milestones__card {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: var(--space-md);
   }
 
   .about-charter {
     padding: var(--space-md) var(--space-lg);
+    gap: var(--space-md);
+  }
+
+  .about-charter__icon {
+    width: 2rem;
+    height: 2rem;
+    font-size: var(--text-base);
   }
 }
