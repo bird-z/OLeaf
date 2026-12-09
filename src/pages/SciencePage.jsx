@@ -4,9 +4,9 @@ import './SciencePage.css';
 
 /* SciencePage — 科学与工程 · 活动纪实
  * 版式语言与 /about（Editorial Dossier）同族：mono 序号 + 区块标题 + 细分隔线；
- * 内容结构是本页自己的——活动按时间倒序排成细线列表，每条带时间、组织身份、
- * 名称、一句话说明和落款，不用卡片，区别于活动页的照片墙与科普页的目录索引。
- * 数据源 src/data/science.js。 */
+ * 活动改为横向卡片（图左文右，框线包住整条），与活动页的三列竖卡墙区分开，
+ * 同时把 1440 宽度下条目右侧的大片空白用图片补满。缺图的活动走「照片待补充」
+ * 占位卡，不拿别的活动照片凑数。数据源 src/data/science.js。 */
 
 function BlockHead({ index, title, meta, id }) {
   return (
@@ -22,16 +22,27 @@ function BlockHead({ index, title, meta, id }) {
   );
 }
 
-function EventItem({ event }) {
+function EventCard({ event }) {
   return (
-    <li className="science__event">
-      <div className="science__event-head">
-        <span className="science__event-when">{event.when}</span>
-        <span className="science__event-role">{event.role}</span>
+    <li className={`science__event${event.image ? '' : ' science__event--empty'}`}>
+      <div className="science__event-media">
+        {event.image ? (
+          <img className="science__event-img" src={event.image} alt={event.name} loading="lazy" />
+        ) : (
+          <div className="science__event-placeholder" aria-hidden="true">
+            <span>照片待补充</span>
+          </div>
+        )}
       </div>
-      <h3 className="science__event-name">{event.name}</h3>
-      <p className="science__event-desc">{event.desc}</p>
-      <p className="science__event-org">{event.org}</p>
+      <div className="science__event-body">
+        <div className="science__event-head">
+          <span className="science__event-when">{event.when}</span>
+          <span className="science__event-role">{event.role}</span>
+        </div>
+        <h3 className="science__event-name">{event.name}</h3>
+        <p className="science__event-desc">{event.desc}</p>
+        <p className="science__event-org">{event.org}</p>
+      </div>
     </li>
   );
 }
@@ -57,7 +68,7 @@ function SciencePage() {
           />
           <ol className="science__events">
             {SCIENCE_EVENTS.map(event => (
-              <EventItem event={event} key={`${event.when}-${event.name}`} />
+              <EventCard event={event} key={`${event.when}-${event.name}`} />
             ))}
           </ol>
         </section>
